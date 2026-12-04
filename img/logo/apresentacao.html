@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rummofit — Logo modernizada</title>
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+<style>
+  :root{--grafite:#1F1F20;--grafite-2:#121213;--grafite-3:#2A2A2C;--linha:#3A3A3D;--amarelo:#FCC706;--branco:#F5F5F5;--cinza:#B4B4B8;--cinza-2:#55555B;--ouro:#7A5A00}
+  *{box-sizing:border-box;margin:0}
+  body{background:var(--grafite-2);color:var(--branco);font:400 16px/1.55 "Satoshi",system-ui,sans-serif;padding:clamp(20px,4vw,56px)}
+  h1,h2{font-family:"Clash Display","Satoshi",system-ui,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+  h1{font-size:clamp(32px,5vw,60px);margin-bottom:12px}
+  h2{font-size:clamp(22px,2.6vw,30px);margin:0 0 18px}
+  section{max-width:1200px;margin:0 auto 64px}
+  .lead{color:var(--cinza);max-width:68ch}
+  .chip{display:inline-block;font:700 12px/1 "Satoshi",sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid var(--linha);color:var(--cinza);margin:0 6px 16px 0}
+  .chip--pend{border-color:var(--amarelo);color:var(--amarelo)}
+  .grade{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+  .card{border-radius:18px;overflow:hidden;border:1px solid var(--linha);background:var(--grafite)}
+  .card__vis{display:grid;place-items:center;padding:clamp(20px,4vw,44px);min-height:240px}
+  .card__vis img{max-width:100%;max-height:300px;display:block}
+  .card__txt{padding:14px 18px 18px;border-top:1px solid var(--linha)}
+  .card__txt b{display:block;font-weight:700}
+  .card__txt span{color:var(--cinza);font-size:14px}
+  .escuro{background:var(--grafite)} .claro{background:var(--branco)} .amarelo{background:var(--amarelo)}
+  .antes-depois{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+  .antes-depois .card__vis{padding:0;background:#000}
+  .antes-depois .card__vis.escuro{padding:clamp(24px,5vw,56px);background:var(--grafite)}
+  .antes-depois .card__vis img{max-height:none;width:100%}
+  ul.mudancas{padding-left:1.1em;color:var(--cinza);display:grid;gap:6px;max-width:80ch}
+  ul.mudancas b{color:var(--branco)}
+  /* simulação de aba */
+  .navegador{border-radius:14px;overflow:hidden;border:1px solid var(--linha);max-width:620px}
+  .navegador__barra{background:#2b2b2e;padding:10px 12px 0;display:flex;gap:6px}
+  .aba{display:flex;align-items:center;gap:8px;background:var(--grafite-3);color:var(--branco);font-size:13px;padding:9px 14px;border-radius:10px 10px 0 0;min-width:220px}
+  .aba--off{background:transparent;color:var(--cinza)}
+  .aba img{width:16px;height:16px}
+  .navegador__url{background:var(--grafite-3);padding:10px 14px;color:var(--cinza);font-size:13px;border-top:1px solid #3a3a3d}
+  .navegador__url span{background:#1d1d1f;border-radius:999px;padding:6px 12px;display:inline-block}
+  .navegador.claro-ui .navegador__barra{background:#dfe1e5}
+  .navegador.claro-ui .aba{background:#fff;color:#202124}
+  .navegador.claro-ui .aba--off{background:transparent;color:#5f6368}
+  .navegador.claro-ui .navegador__url{background:#fff;border-top-color:#e5e5e5}
+  .navegador.claro-ui .navegador__url span{background:#f1f3f4;color:#5f6368}
+  .tamanhos{display:flex;flex-wrap:wrap;align-items:flex-end;gap:22px;margin-top:22px}
+  .tamanhos figure{display:grid;justify-items:center;gap:8px;color:var(--cinza);font-size:13px}
+  .tamanhos .pixel{image-rendering:pixelated}
+  .celular{width:150px;border-radius:26px;background:linear-gradient(160deg,#3b5168,#20262e);padding:22px 16px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-items:center}
+  .celular i{display:block;width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.18)}
+  .celular img{width:34px;height:34px;border-radius:9px}
+  footer{max-width:1200px;margin:0 auto;color:var(--cinza-2);font-size:13px}
+</style>
+</head>
+<body>
+
+<section>
+  <span class="chip chip--pend">Pendente: aprovação do dono</span><span class="chip">Material: logo original</span>
+  <h1>Rummofit: logo modernizada</h1>
+  <p class="lead">Mesma marca, mesmas letras. O que saiu foram os efeitos (neon, brilho metálico, relevo 3D e textura do fundo). O que entrou foi um desenho limpo em vetor, que fica nítido do favicon ao letreiro da fachada.</p>
+</section>
+
+<section>
+  <h2>Antes e depois</h2>
+  <div class="antes-depois">
+    <div class="card"><div class="card__vis"><img src="../logo.png" alt="Logo original da Rummofit, com efeito neon e letras metálicas"></div><div class="card__txt"><b>Antes</b><span>Arquivo original (438 × 390 px, imagem).</span></div></div>
+    <div class="card"><div class="card__vis escuro"><img src="logo-principal.svg" alt="Logo modernizada da Rummofit em fundo grafite"></div><div class="card__txt"><b>Depois</b><span>Vetor (SVG): pode ser ampliado sem perder qualidade.</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>O que mudou e o que ficou igual</h2>
+  <ul class="mudancas">
+    <li><b>Letras iguais.</b> “RUMMO”, “FIT” e “DIRECTION IN HEALTH” foram redesenhadas em vetor por cima do original, com o mesmo formato, a mesma inclinação do “FIT”, as mesmas proporções e posições.</li>
+    <li><b>Sem efeitos.</b> Saíram o neon, o metal cromado, o relevo 3D e o fundo texturizado. Ficaram cores chapadas da paleta: amarelo #FCC706, branco #F5F5F5 e grafite #1F1F20.</li>
+    <li><b>Símbolo em traço único.</b> O “R” com as linhas de velocidade virou uma linha de espessura constante. O desenho é o mesmo, mas agora as linhas têm espaçamento regular.</li>
+    <li><b>Corredor sólido.</b> A silhueta ficou em cor cheia, com o contorno suavizado e a perna de trás apoiada na base do “R”, como no original.</li>
+    <li><b>Versões novas.</b> Fundo claro, horizontal, só o símbolo, símbolo sólido (para ícones) e versões de uma cor só.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Versões</h2>
+  <div class="grade">
+    <div class="card"><div class="card__vis escuro"><img src="logo-principal.svg" alt="Versão principal para fundo escuro"></div><div class="card__txt"><b>Principal, fundo escuro</b><span>logo-principal.svg · uso padrão (site, redes, fachada)</span></div></div>
+    <div class="card"><div class="card__vis claro"><img src="logo-principal-fundo-claro.svg" alt="Versão principal para fundo claro"></div><div class="card__txt"><b>Principal, fundo claro</b><span>logo-principal-fundo-claro.svg · corredor e “FIT” em amarelo; use grande</span></div></div>
+    <div class="card"><div class="card__vis escuro"><img src="logo-horizontal.svg" alt="Versão horizontal para fundo escuro"></div><div class="card__txt"><b>Horizontal, fundo escuro</b><span>logo-horizontal.svg · cabeçalho do site, assinatura de e-mail</span></div></div>
+    <div class="card"><div class="card__vis claro"><img src="logo-horizontal-fundo-claro.svg" alt="Versão horizontal para fundo claro"></div><div class="card__txt"><b>Horizontal, fundo claro</b><span>logo-horizontal-fundo-claro.svg</span></div></div>
+    <div class="card"><div class="card__vis escuro"><img src="simbolo.svg" alt="Símbolo em traço"></div><div class="card__txt"><b>Símbolo</b><span>simbolo.svg · quando o nome já aparece por perto</span></div></div>
+    <div class="card"><div class="card__vis escuro"><img src="simbolo-solido.svg" alt="Símbolo sólido amarelo"></div><div class="card__txt"><b>Símbolo sólido</b><span>simbolo-solido.svg · ícones pequenos, favicon, foto de perfil</span></div></div>
+    <div class="card"><div class="card__vis amarelo"><img src="logo-grafite.svg" alt="Versão de uma cor em grafite sobre amarelo"></div><div class="card__txt"><b>Uma cor, grafite</b><span>logo-grafite.svg · sobre amarelo, impressão de uma cor, carimbo</span></div></div>
+    <div class="card"><div class="card__vis escuro" style="background:#3a3a3d"><img src="logo-branco.svg" alt="Versão de uma cor em branco"></div><div class="card__txt"><b>Uma cor, branco</b><span>logo-branco.svg · sobre fotos escuras, camisetas</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Favicon</h2>
+  <p class="lead" style="margin-bottom:18px">O favicon usa o símbolo sólido: o “R” amarelo com o corredor vazado, num quadrado grafite. Em 16 px os aros somem e o desenho fica um pouco maior, para continuar legível.</p>
+  <div class="grade" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div class="navegador"><div class="navegador__barra"><div class="aba"><img src="favicon-32.png" alt="">Rummofit | Academia em Vicência</div><div class="aba aba--off">Nova guia</div></div><div class="navegador__url"><span>endereço do site (a definir)</span></div></div>
+    <div class="navegador claro-ui"><div class="navegador__barra"><div class="aba"><img src="favicon-32.png" alt="">Rummofit | Academia em Vicência</div><div class="aba aba--off">Nova guia</div></div><div class="navegador__url"><span>endereço do site (a definir)</span></div></div>
+  </div>
+  <div class="tamanhos">
+    <figure><img class="pixel" src="favicon-16.png" width="16" height="16" alt="Favicon 16 px"><figcaption>16 px</figcaption></figure>
+    <figure><img class="pixel" src="favicon-16.png" width="64" height="64" alt="Favicon 16 px ampliado"><figcaption>16 px ampliado</figcaption></figure>
+    <figure><img src="favicon-32.png" width="32" height="32" alt="Favicon 32 px"><figcaption>32 px</figcaption></figure>
+    <figure><img src="icon-192.png" width="96" height="96" alt="Ícone 192 px"><figcaption>192 px</figcaption></figure>
+    <figure><img src="apple-touch-icon.png" width="90" height="90" style="border-radius:20px" alt="Ícone para iPhone"><figcaption>iPhone (180 px)</figcaption></figure>
+    <figure><div class="celular"><i></i><i></i><img src="apple-touch-icon.png" alt=""><i></i><i></i><i></i></div><figcaption>Atalho na tela inicial</figcaption></figure>
+  </div>
+</section>
+
+<footer>Arquivos em img/logo/. As letras foram redesenhadas a partir de uma imagem pequena (438 × 390 px); se existir o arquivo original em vetor (.ai, .cdr, .pdf ou .svg), vale conferir por cima dele.</footer>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rummofit — Academia</title>
+  <meta name="description" content="Rummofit: academia para todos os níveis, com foco em saúde, bem-estar, qualidade de vida e desenvolvimento físico.">
+  <link rel="icon" href="img/logo/favicon.ico" sizes="48x48">
+  <link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/logo/apple-touch-icon.png">
+  <link rel="manifest" href="img/logo/site.webmanifest">
+  <meta name="theme-color" content="#1F1F20">
+  <script>document.documentElement.className += " js";</script>
+
+  <!-- Fontes: Fontshare (ITF Free Font License). Um link por família. Sem internet, entram as fontes do sistema. -->
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&display=swap">
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
+  <!-- Rolagem suave (só no nível completo): Lenis 1.3.30 (MIT) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!--
+    Ícones: Phosphor Icons, pacote @phosphor-icons/core 2.1.1 (pesos fill e bold), embutidos para
+    funcionar também com o arquivo aberto direto do disco. MIT License. Copyright (c) 2023 Phosphor Icons.
+    https://github.com/phosphor-icons/core
+  -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+    <symbol id="ph-bold-arrow-right" viewBox="0 0 256 256"><path d="M224.49,136.49l-72,72a12,12,0,0,1-17-17L187,140H40a12,12,0,0,1,0-24H187L135.51,64.48a12,12,0,0,1,17-17l72,72A12,12,0,0,1,224.49,136.49Z"/></symbol>
+    <symbol id="ph-bold-arrow-up-right" viewBox="0 0 256 256"><path d="M204,64V168a12,12,0,0,1-24,0V93L72.49,200.49a12,12,0,0,1-17-17L163,76H88a12,12,0,0,1,0-24H192A12,12,0,0,1,204,64Z"/></symbol>
+    <symbol id="ph-bold-barbell" viewBox="0 0 256 256"><path d="M244,116V88a20,20,0,0,0-20-20H208V64a20,20,0,0,0-20-20H164a20,20,0,0,0-20,20v52H112V64A20,20,0,0,0,92,44H68A20,20,0,0,0,48,64v4H32A20,20,0,0,0,12,88v28a12,12,0,0,0,0,24v28a20,20,0,0,0,20,20H48v4a20,20,0,0,0,20,20H92a20,20,0,0,0,20-20V140h32v52a20,20,0,0,0,20,20h24a20,20,0,0,0,20-20v-4h16a20,20,0,0,0,20-20V140a12,12,0,0,0,0-24ZM36,164V92H48v72Zm52,24H72V68H88Zm96,0H168V68h16Zm36-24H208V92h12Z"/></symbol>
+    <symbol id="ph-bold-calendar-check" viewBox="0 0 256 256"><path d="M208,28H188V24a12,12,0,0,0-24,0v4H92V24a12,12,0,0,0-24,0v4H48A20,20,0,0,0,28,48V208a20,20,0,0,0,20,20H208a20,20,0,0,0,20-20V48A20,20,0,0,0,208,28ZM68,52a12,12,0,0,0,24,0h72a12,12,0,0,0,24,0h16V76H52V52ZM52,204V100H204V204Zm120.49-84.49a12,12,0,0,1,0,17l-48,48a12,12,0,0,1-17,0l-24-24a12,12,0,0,1,17-17L116,159l39.51-39.52A12,12,0,0,1,172.49,119.51Z"/></symbol>
+    <symbol id="ph-bold-plus" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H140v76a12,12,0,0,1-24,0V140H40a12,12,0,0,1,0-24h76V40a12,12,0,0,1,24,0v76h76A12,12,0,0,1,228,128Z"/></symbol>
+    <symbol id="ph-bold-warning-circle" viewBox="0 0 256 256"><path d="M128,20A108,108,0,1,0,236,128,108.12,108.12,0,0,0,128,20Zm0,192a84,84,0,1,1,84-84A84.09,84.09,0,0,1,128,212Zm-12-80V80a12,12,0,0,1,24,0v52a12,12,0,0,1-24,0Zm28,40a16,16,0,1,1-16-16A16,16,0,0,1,144,172Z"/></symbol>
+    <symbol id="ph-bold-check" viewBox="0 0 256 256"><path d="M232.49,80.49l-128,128a12,12,0,0,1-17,0l-56-56a12,12,0,1,1,17-17L96,183,215.51,63.51a12,12,0,0,1,17,17Z"/></symbol>
+    <symbol id="ph-bold-info" viewBox="0 0 256 256"><path d="M108,84a16,16,0,1,1,16,16A16,16,0,0,1,108,84Zm128,44A108,108,0,1,1,128,20,108.12,108.12,0,0,1,236,128Zm-24,0a84,84,0,1,0-84,84A84.09,84.09,0,0,0,212,128Zm-72,36.68V132a20,20,0,0,0-20-20,12,12,0,0,0-4,23.32V168a20,20,0,0,0,20,20,12,12,0,0,0,4-23.32Z"/></symbol>
+    <symbol id="ph-bold-list" viewBox="0 0 256 256"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></symbol>
+    <symbol id="ph-bold-x" viewBox="0 0 256 256"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></symbol>
+    <symbol id="ph-fill-whatsapp-logo" viewBox="0 0 256 256"><path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z"/></symbol>
+    <symbol id="ph-fill-clock" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm56,112H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48a8,8,0,0,1,0,16Z"/></symbol>
+    <symbol id="ph-fill-map-pin" viewBox="0 0 256 256"><path d="M128,16a88.1,88.1,0,0,0-88,88c0,75.3,80,132.17,83.41,134.55a8,8,0,0,0,9.18,0C136,236.17,216,179.3,216,104A88.1,88.1,0,0,0,128,16Zm0,56a32,32,0,1,1-32,32A32,32,0,0,1,128,72Z"/></symbol>
+    <symbol id="ph-fill-images" viewBox="0 0 256 256"><path d="M216,40H72A16,16,0,0,0,56,56V72H40A16,16,0,0,0,24,88V200a16,16,0,0,0,16,16H184a16,16,0,0,0,16-16V184h16a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40ZM172,72a12,12,0,1,1-12,12A12,12,0,0,1,172,72Zm12,128H40V88H56v80a16,16,0,0,0,16,16H184Zm32-32H72V120.69l30.34-30.35a8,8,0,0,1,11.32,0L163.31,140,189,114.34a8,8,0,0,1,11.31,0L216,130.07V168Z"/></symbol>
+    <symbol id="ph-fill-person-simple-run" viewBox="0 0 256 256"><path d="M120,56a32,32,0,1,1,32,32A32,32,0,0,1,120,56Zm103.28,74.08a8,8,0,0,0-10.6-4c-.25.12-26.71,10.72-72.18-20.19-52.29-35.54-88-7.77-89.51-6.57a8,8,0,1,0,10,12.48c.26-.21,25.12-19.5,64.07,3.27-4.25,13.35-12.76,31.82-25.25,47-18.56,22.48-41.11,32.56-67,30A8,8,0,0,0,31.2,208a92.29,92.29,0,0,0,9.34.47c27.38,0,52-12.38,71.63-36.18.57-.69,1.14-1.4,1.69-2.1C133.31,175.29,168,190.3,168,232a8,8,0,0,0,16,0c0-24.65-10.08-45.35-29.15-59.86a104.29,104.29,0,0,0-31.31-15.81A169.31,169.31,0,0,0,139,124c26.14,16.09,46.84,20,60.69,20,12.18,0,19.06-3,19.67-3.28A8,8,0,0,0,223.28,130.08Z"/></symbol>
+    <symbol id="ph-fill-users-three" viewBox="0 0 256 256"><path d="M64.12,147.8a4,4,0,0,1-4,4.2H16a8,8,0,0,1-7.8-6.17,8.35,8.35,0,0,1,1.62-6.93A67.79,67.79,0,0,1,37,117.51a40,40,0,1,1,66.46-35.8,3.94,3.94,0,0,1-2.27,4.18A64.08,64.08,0,0,0,64,144C64,145.28,64,146.54,64.12,147.8Zm182-8.91A67.76,67.76,0,0,0,219,117.51a40,40,0,1,0-66.46-35.8,3.94,3.94,0,0,0,2.27,4.18A64.08,64.08,0,0,1,192,144c0,1.28,0,2.54-.12,3.8a4,4,0,0,0,4,4.2H240a8,8,0,0,0,7.8-6.17A8.33,8.33,0,0,0,246.17,138.89Zm-89,43.18a48,48,0,1,0-58.37,0A72.13,72.13,0,0,0,65.07,212,8,8,0,0,0,72,224H184a8,8,0,0,0,6.93-12A72.15,72.15,0,0,0,157.19,182.07Z"/></symbol>
+    <symbol id="ph-fill-calendar-dots" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM84,184a12,12,0,1,1,12-12A12,12,0,0,1,84,184Zm44,0a12,12,0,1,1,12-12A12,12,0,0,1,128,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,128,144Zm44,40a12,12,0,1,1,12-12A12,12,0,0,1,172,184Zm0-40a12,12,0,1,1,12-12A12,12,0,0,1,172,144Zm36-64H48V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24Z"/></symbol>
+    <symbol id="ph-fill-credit-card" viewBox="0 0 256 256"><path d="M224,48H32A16,16,0,0,0,16,64V192a16,16,0,0,0,16,16H224a16,16,0,0,0,16-16V64A16,16,0,0,0,224,48ZM136,176H120a8,8,0,0,1,0-16h16a8,8,0,0,1,0,16Zm64,0H168a8,8,0,0,1,0-16h32a8,8,0,0,1,0,16ZM32,88V64H224V88Z"/></symbol>
+    <symbol id="ph-fill-check-circle" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,85.66-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32Z"/></symbol>
+    <symbol id="ph-fill-calendar-check" viewBox="0 0 256 256"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM169.66,133.66l-48,48a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L116,164.69l42.34-42.35a8,8,0,0,1,11.32,11.32ZM48,80V48H72v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80Z"/></symbol>
+    <linearGradient id="g-metal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4a4e"/><stop offset=".45" stop-color="#232325"/><stop offset="1" stop-color="#0e0e0f"/></linearGradient>
+    <linearGradient id="g-recorte" x1="0" y1="0" x2="1" y2="0"><stop offset=".72" stop-color="#FCC706" stop-opacity="0"/><stop offset="1" stop-color="#FCC706" stop-opacity=".9"/></linearGradient>
+    <linearGradient id="g-barra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdbdc2"/><stop offset=".5" stop-color="#5d5d62"/><stop offset="1" stop-color="#2a2a2c"/></linearGradient>
+    <symbol id="halter" viewBox="0 0 400 160">
+      <rect x="30" y="72" width="340" height="16" rx="4" fill="url(#g-barra)"/>
+      <rect x="66" y="16" width="38" height="128" rx="9" fill="url(#g-metal)"/>
+      <rect x="104" y="32" width="24" height="96" rx="7" fill="url(#g-metal)"/>
+      <rect x="128" y="62" width="12" height="36" rx="3" fill="#6b6b70"/>
+      <rect x="260" y="62" width="12" height="36" rx="3" fill="#6b6b70"/>
+      <rect x="272" y="32" width="24" height="96" rx="7" fill="url(#g-metal)"/>
+      <rect x="296" y="16" width="38" height="128" rx="9" fill="url(#g-metal)"/>
+      <rect x="66" y="16" width="38" height="128" rx="9" fill="url(#g-recorte)"/>
+      <rect x="104" y="32" width="24" height="96" rx="7" fill="url(#g-recorte)"/>
+      <rect x="272" y="32" width="24" height="96" rx="7" fill="url(#g-recorte)"/>
+      <rect x="296" y="16" width="38" height="128" rx="9" fill="url(#g-recorte)"/>
+    </symbol>
+    </defs>
+  </svg>
+
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" id="topo">
+    <div class="topo__inner container">
+      <a href="#inicio" class="marca" id="marca" aria-label="Rummofit, voltar ao início"><img class="marca__logo" src="img/logo/logo-site.svg" alt="" width="264" height="40"></a>
+
+      <button class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu">
+        <span class="menu-botao__barra"></span>
+        <span class="sr-only">Abrir menu</span>
+      </button>
+
+      <nav class="menu" id="menu" aria-label="Seções do site">
+        <a href="#estrutura">Estrutura</a>
+        <a href="#modalidades">Modalidades</a>
+        <a href="#equipe">Equipe</a>
+        <a href="#eventos">Eventos</a>
+        <a href="#planos">Planos</a>
+        <a href="#visite">Horários e local</a>
+        <a href="#perguntas">Dúvidas</a>
+        <a href="#aula-experimental" class="botao botao--principal botao--pequeno"><i class="ph-bold ph-calendar-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-calendar-check"/></svg></i>Agendar aula experimental</a>
+      </nav>
+    </div>
+    <div class="progresso-pagina" aria-hidden="true"><span id="progresso-pagina"></span></div>
+  </header>
+
+  <!-- Trilho de séries (telas largas): mostra o capítulo atual e leva a qualquer capítulo -->
+  <nav class="trilho-pagina" aria-label="Capítulos da página">
+    <ol class="trilho" id="trilho">
+      <li><a href="#inicio" data-capitulo="inicio" aria-current="true"><span class="nome">01 Início</span><span class="barra"></span></a></li>
+      <li><a href="#estrutura" data-capitulo="estrutura"><span class="nome">02 Estrutura</span><span class="barra"></span></a></li>
+      <li><a href="#modalidades" data-capitulo="treinos"><span class="nome">03 Treinos</span><span class="barra"></span></a></li>
+      <li><a href="#planos" data-capitulo="planos"><span class="nome">04 Planos</span><span class="barra"></span></a></li>
+      <li><a href="#aula-experimental" data-capitulo="aula"><span class="nome">05 Aula</span><span class="barra"></span></a></li>
+      <li><a href="#visite" data-capitulo="local"><span class="nome">06 Local</span><span class="barra"></span></a></li>
+    </ol>
+  </nav>
+
+  <main id="conteudo">
+    <!-- 01 · INÍCIO (capa) · fase 1: aquecimento -->
+    <section class="capitulo capa" id="inicio" data-capitulo="inicio" aria-labelledby="titulo-capa">
+      <!-- Foto de fundo: imagem de referência provisória; trocar por foto da Rummofit -->
+      <img class="capa__foto" id="capa-foto" src="img/provisorio/capa-academia-referencia.jpg" alt="" width="736" height="1104" fetchpriority="high" decoding="async">
+      <span class="capa__sombra" aria-hidden="true"></span>
+      <canvas class="capa__po" id="po-magnesio" aria-hidden="true"></canvas>
+      <span class="provisorio capa__selo">Foto de referência e halter provisórios</span>
+
+      <div class="container capa__aviso">
+        <div class="aviso-previa" role="note">
+        <i class="ph-bold ph-info" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-info"/></svg></i>
+        <span>Prévia de desenvolvimento. Itens marcados como <strong>Pendente</strong> aguardam materiais da academia.</span>
+        </div>
+      </div>
+      <div class="container capa__centro">
+        <p class="rotulo capa__rotulo"><span class="linhas-velocidade linhas-velocidade--mini" aria-hidden="true"><span></span><span></span><span></span></span><span class="serie">Série 01 / 06</span>Academia para todos os níveis</p>
+        <div class="capa__palco">
+        <div class="capa__objeto" id="capa-objeto" aria-hidden="true">
+          <canvas class="capa__3d" id="capa-3d"></canvas>
+          <svg class="capa__halter" id="capa-halter" viewBox="0 0 400 160"><use href="#halter"/></svg>
+        </div>
+          <h1 class="titulo-capa" id="titulo-capa"><span class="titulo-carga" data-texto="Vem pra Rummofit">Vem pra Rummofit<span class="rastro" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></h1>
+        </div>
+        <p class="capa__sub">Saúde, bem-estar e evolução para quem está começando e para quem já treina.</p>
+        <p class="capa__texto">Conheça a estrutura, os equipamentos e a equipe da Rummofit antes mesmo da sua primeira visita.</p>
+        <div class="acoes capa__acoes">
+          <a href="#aula-experimental" class="botao botao--principal"><i class="ph-bold ph-calendar-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-calendar-check"/></svg></i>Agendar aula experimental<i class="ph-bold ph-arrow-right seta" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-arrow-right"/></svg></i></a>
+          <a href="#planos" class="botao botao--secundario">Ver planos</a>
+        </div>
+        <p class="nota-pendente"><i class="ph-bold ph-info" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-info"/></svg></i>Texto provisório: será substituído pelos textos institucionais aprovados pela academia.</p>
+      </div>
+
+      <div class="container capa__base">
+        <a class="anilha" href="#estrutura" aria-label="Explorar a estrutura da academia">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ-capa" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><circle class="aro-externo" cx="60" cy="60" r="58"/><circle class="aro" cx="60" cy="60" r="54"/><g class="anel-texto"><text textLength="292" lengthAdjust="spacing"><textPath href="#circ-capa">Explorar a estrutura · Rummofit ·</textPath></text></g><circle class="miolo" cx="60" cy="60" r="30"/></svg>
+          <i class="ph-bold ph-barbell" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-barbell"/></svg></i>
+        </a>
+        <div class="capa__rolar" aria-hidden="true">Role para conhecer<span class="linha"></span></div>
+      </div>
+    </section>
+
+    <!-- 02 · ESTRUTURA · fase 2: séries -->
+    <section class="capitulo capitulo--estrutura" id="estrutura" data-capitulo="estrutura" aria-labelledby="titulo-estrutura">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <p class="rotulo"><span class="serie">Série 02 / 06</span>Conheça por dentro</p>
+          <h2 class="titulo-abertura" id="titulo-estrutura"><span class="titulo-carga" data-texto="Estrutura e ambiente">Estrutura e ambiente<span class="rastro" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></h2>
+          <p class="texto-corpo">Veja os espaços da academia em fotos reais.</p>
+        </header>
+
+        <div class="carrossel entra" data-carrossel="fotosEstrutura" data-pendente="Fotos reais da estrutura" aria-roledescription="carrossel" aria-label="Fotos da estrutura"></div>
+
+        <header class="secao__cabecalho secao__cabecalho--sub">
+          <h3 class="titulo-bloco"><span class="selo-icone" aria-hidden="true"><i class="ph-fill ph-images"><svg focusable="false"><use href="#ph-fill-images"/></svg></i></span>Equipamentos e ambientes</h3>
+        </header>
+        <div class="carrossel entra" data-carrossel="fotosEquipamentos" data-pendente="Fotos dos equipamentos e ambientes" aria-roledescription="carrossel" aria-label="Fotos dos equipamentos"></div>
+      </div>
+    </section>
+
+    <!-- 03 · TREINOS (modalidades, equipe, eventos) · fase 2: séries -->
+    <section class="capitulo capitulo--treinos" data-capitulo="treinos" aria-label="Treinos, equipe e eventos">
+      <div class="container">
+        <div class="bloco" id="modalidades">
+          <header class="secao__cabecalho">
+            <p class="rotulo"><span class="serie">Série 03 / 06</span>Como você vai treinar</p>
+            <h2 class="titulo-abertura" id="titulo-modalidades"><span class="titulo-carga" data-texto="Modalidades e protocolos de treino">Modalidades e protocolos de treino<span class="rastro" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></h2>
+          </header>
+          <div class="grade grade--series" id="lista-modalidades"></div>
+        </div>
+
+        <div class="bloco" id="equipe">
+          <header class="secao__cabecalho">
+            <p class="rotulo"><span class="selo-icone selo-icone--rotulo" aria-hidden="true"><i class="ph-fill ph-users-three"><svg focusable="false"><use href="#ph-fill-users-three"/></svg></i></span>Quem acompanha você</p>
+            <h2 class="titulo-secao" id="titulo-equipe">Professores e equipe</h2>
+          </header>
+          <div class="grade grade--series" id="lista-equipe"></div>
+        </div>
+
+        <div class="bloco" id="eventos">
+          <header class="secao__cabecalho">
+            <p class="rotulo"><span class="selo-icone selo-icone--rotulo" aria-hidden="true"><i class="ph-fill ph-calendar-dots"><svg focusable="false"><use href="#ph-fill-calendar-dots"/></svg></i></span>Comunidade</p>
+            <h2 class="titulo-secao" id="titulo-eventos">Eventos</h2>
+          </header>
+          <div class="grade grade--series" id="lista-eventos"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · PLANOS (capítulo claro) · fase 3: descanso -->
+    <section class="capitulo tema-claro capitulo--planos" id="planos" data-capitulo="planos" aria-labelledby="titulo-planos">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <p class="rotulo"><span class="serie">Série 04 / 06</span>Escolha como começar</p>
+          <h2 class="titulo-abertura" id="titulo-planos"><span class="titulo-carga" data-texto="Planos e mensalidades">Planos e mensalidades<span class="rastro" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></h2>
+        </header>
+        <div class="grade grade--planos grade--descanso" id="lista-planos"></div>
+
+        <div id="bloco-promocoes">
+          <h3 class="titulo-bloco">Promoções vigentes</h3>
+          <div class="grade grade--descanso" id="lista-promocoes"></div>
+        </div>
+
+        <div class="ajuda">
+          <p>Dúvidas sobre planos, plano personalizado ou corporativo? A recepção atende pelo WhatsApp.</p>
+          <button type="button" class="botao botao--whatsapp" data-whatsapp="Olá! Gostaria de tirar dúvidas sobre os planos da Rummofit."><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i>Falar sobre planos no WhatsApp</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · AULA EXPERIMENTAL (faixa amarela: uma por página) · fase 4: finalização -->
+    <section class="capitulo capitulo--faixa" id="aula-experimental" data-capitulo="aula" aria-labelledby="titulo-aula">
+      <div class="container aula">
+        <div class="aula__texto">
+          <p class="rotulo"><span class="serie">Série 05 / 06</span>Primeiro passo</p>
+          <h2 class="titulo-abertura" id="titulo-aula"><span class="titulo-carga" data-texto="Agende sua aula experimental">Agende sua aula experimental<span class="rastro" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></h2>
+          <p class="texto-corpo">Preencha os campos abaixo. Vamos abrir uma conversa com a recepção no WhatsApp com o seu pedido pronto. A equipe confirma o horário com você por lá.</p>
+          <ol class="aula__passos">
+            <li>Você envia o pedido pelo WhatsApp.</li>
+            <li>A recepção confirma dia e horário.</li>
+            <li>Você vem conhecer a academia e treinar.</li>
+          </ol>
+        </div>
+
+        <form class="formulario tema-escuro entra" id="form-aula" novalidate>
+          <div class="campo">
+            <label for="nome">Seu nome <span aria-hidden="true">*</span></label>
+            <input type="text" id="nome" name="nome" autocomplete="given-name" required>
+            <p class="campo__erro" id="erro-nome" aria-live="polite"></p>
+          </div>
+
+          <fieldset class="campo">
+            <legend>Você já treina? <span aria-hidden="true">*</span></legend>
+            <div class="opcoes opcoes--3">
+              <label class="opcao"><input type="radio" name="experiencia" value="Estou começando agora" required><span class="opcao__texto">Estou começando</span><span class="opcao__marca" aria-hidden="true"><i class="ph-bold ph-check"><svg focusable="false"><use href="#ph-bold-check"/></svg></i></span></label>
+              <label class="opcao"><input type="radio" name="experiencia" value="Já treino"><span class="opcao__texto">Já treino</span><span class="opcao__marca" aria-hidden="true"><i class="ph-bold ph-check"><svg focusable="false"><use href="#ph-bold-check"/></svg></i></span></label>
+              <label class="opcao"><input type="radio" name="experiencia" value="Estou voltando a treinar"><span class="opcao__texto">Estou voltando</span><span class="opcao__marca" aria-hidden="true"><i class="ph-bold ph-check"><svg focusable="false"><use href="#ph-bold-check"/></svg></i></span></label>
+            </div>
+            <p class="campo__erro" id="erro-experiencia" aria-live="polite"></p>
+          </fieldset>
+
+          <fieldset class="campo">
+            <legend>Melhor período para você</legend>
+            <div class="opcoes opcoes--3 opcoes--curtas">
+              <label class="opcao"><input type="radio" name="periodo" value="Manhã"><span class="opcao__texto">Manhã</span><span class="opcao__marca" aria-hidden="true"><i class="ph-bold ph-check"><svg focusable="false"><use href="#ph-bold-check"/></svg></i></span></label>
+              <label class="opcao"><input type="radio" name="periodo" value="Tarde"><span class="opcao__texto">Tarde</span><span class="opcao__marca" aria-hidden="true"><i class="ph-bold ph-check"><svg focusable="false"><use href="#ph-bold-check"/></svg></i></span></label>
+              <label class="opcao"><input type="radio" name="periodo" value="Noite"><span class="opcao__texto">Noite</span><span class="opcao__marca" aria-hidden="true"><i class="ph-bold ph-check"><svg focusable="false"><use href="#ph-bold-check"/></svg></i></span></label>
+            </div>
+          </fieldset>
+
+          <div class="campo">
+            <label for="obs">Algo que a equipe deva saber? <span class="opcional">(opcional)</span></label>
+            <textarea id="obs" name="obs" rows="3" maxlength="400"></textarea>
+          </div>
+
+          <p class="formulario__privacidade">
+            Usamos estes dados só para montar a sua mensagem de agendamento. Nada é salvo neste site: o pedido vai direto para o WhatsApp da recepção, e é você quem envia.
+          </p>
+
+          <button type="submit" class="botao botao--principal botao--largo"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i>Enviar pedido pelo WhatsApp<i class="ph-bold ph-arrow-right seta" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-arrow-right"/></svg></i></button>
+
+          <div class="formulario__resultado" id="resultado-aula" hidden aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- 06 · LOCAL (horários, local, dúvidas) · fase 4: finalização -->
+    <section class="capitulo capitulo--local" data-capitulo="local" aria-label="Horários, local e dúvidas">
+      <div class="container">
+        <div class="bloco" id="visite">
+          <header class="secao__cabecalho">
+            <p class="rotulo"><span class="serie">Série 06 / 06</span>Venha conhecer</p>
+            <h2 class="titulo-abertura titulo-abertura--longo" id="titulo-visite"><span class="titulo-carga" data-texto="Horários, localização e funcionamento">Horários, localização e funcionamento<span class="rastro" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></h2>
+          </header>
+          <div class="visite__grade">
+            <div class="cartao entra">
+              <h3 class="titulo-cartao"><span class="selo-icone" aria-hidden="true"><i class="ph-fill ph-clock"><svg focusable="false"><use href="#ph-fill-clock"/></svg></i></span>Horários</h3>
+              <div id="info-horarios"></div>
+            </div>
+            <div class="cartao entra">
+              <h3 class="titulo-cartao"><span class="selo-icone" aria-hidden="true"><i class="ph-fill ph-map-pin"><svg focusable="false"><use href="#ph-fill-map-pin"/></svg></i></span>Endereço</h3>
+              <div id="info-endereco"></div>
+            </div>
+            <div class="cartao entra">
+              <h3 class="titulo-cartao"><span class="selo-icone" aria-hidden="true"><i class="ph-fill ph-whatsapp-logo"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i></span>Contato</h3>
+              <p>Recepção pelo WhatsApp: dúvidas sobre planos, horários, serviços e funcionamento.</p>
+              <button type="button" class="botao botao--whatsapp" data-whatsapp="Olá! Tenho uma dúvida sobre a Rummofit."><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i>Falar com a recepção</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bloco faq" id="perguntas">
+          <header class="secao__cabecalho">
+            <p class="rotulo"><span class="linhas-velocidade linhas-velocidade--mini" aria-hidden="true"><span></span><span></span><span></span></span>Tire suas dúvidas</p>
+            <h2 class="titulo-secao" id="titulo-perguntas">Perguntas frequentes</h2>
+          </header>
+          <div class="faq__lista" id="lista-faq"></div>
+          <div class="ajuda">
+            <p>Não encontrou a sua resposta? A recepção responde pelo WhatsApp.</p>
+            <button type="button" class="botao botao--whatsapp" data-whatsapp="Olá! Tenho uma dúvida sobre a Rummofit."><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i>Perguntar no WhatsApp</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="container rodape__inner">
+      <p class="marca marca--rodape"><img class="marca__logo marca__logo--rodape" src="img/logo/logo-site.svg" alt="Rummofit" width="211" height="32"></p>
+      <p class="icone-texto"><i class="ph-fill ph-map-pin" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-map-pin"/></svg></i><span id="rodape-endereco"></span></p>
+      <p class="rodape__pequeno">© <span id="ano"></span> Rummofit</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp fixo, visível em toda a página -->
+  <button type="button" class="whatsapp-fixo" id="whatsapp-fixo" data-whatsapp="Olá! Vim pelo site da Rummofit." aria-label="Falar com a recepção no WhatsApp">
+    <i class="ph-fill ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i>
+    <span class="whatsapp-fixo__texto">WhatsApp</span>
+  </button>
+
+  <div class="aviso-flutuante" id="aviso-flutuante" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Página inicial: bibliotecas de movimento e 3D (versões fixas). Se não carregarem, a página usa as alternativas. -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
+  <script src="js/home.js" defer></script>
+</body>
+</html>
