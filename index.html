@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
+  <!-- Fundo em linhas de nível (relevo) desenhado em WebGL pelo js/home.js; só decoração -->
+  <canvas class="fundo-ondas" id="fundo-ondas" aria-hidden="true"></canvas>
   <!--
     Ícones: Phosphor Icons, pacote @phosphor-icons/core 2.1.1 (pesos fill e bold), embutidos para
     funcionar também com o arquivo aberto direto do disco. MIT License. Copyright (c) 2023 Phosphor Icons.
@@ -71,7 +73,9 @@
 
   <header class="topo" id="topo">
     <div class="topo__inner container">
-      <a href="#inicio" class="marca" id="marca" aria-label="Rummofit, voltar ao início"><img class="marca__logo" src="img/logo/logo-site.svg" alt="" width="264" height="40"></a>
+      <a href="#inicio" class="marca" id="marca" aria-label="Rummofit, voltar ao início"><img class="marca__logo" src="img/logo/logo-site.svg" alt="" width="264" height="40">
+        <!-- Lema em movimento sob RUMMOFIT: entra à direita (sob o FIT) e sai à esquerda, logo depois do R -->
+        <span class="marca__lema" aria-hidden="true"><span class="marca__lema-trilha"><span class="marca__lema-grupo"><span>Direction in Health</span><i class="ph-bold ph-barbell"><svg focusable="false"><use href="#ph-bold-barbell"/></svg></i><span>Direction in Health</span><i class="ph-bold ph-barbell"><svg focusable="false"><use href="#ph-bold-barbell"/></svg></i></span><span class="marca__lema-grupo"><span>Direction in Health</span><i class="ph-bold ph-barbell"><svg focusable="false"><use href="#ph-bold-barbell"/></svg></i><span>Direction in Health</span><i class="ph-bold ph-barbell"><svg focusable="false"><use href="#ph-bold-barbell"/></svg></i></span></span></span></a>
 
       <button class="menu-botao" id="menu-botao" aria-expanded="false" aria-controls="menu">
         <span class="menu-botao__barra"></span>
@@ -131,7 +135,7 @@
         <p class="capa__sub">Saúde, bem-estar e evolução para quem está começando e para quem já treina.</p>
         <p class="capa__texto">Conheça a estrutura, os equipamentos e a equipe da Rummofit antes mesmo da sua primeira visita.</p>
         <div class="acoes capa__acoes">
-          <a href="#aula-experimental" class="botao botao--principal"><i class="ph-bold ph-calendar-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-calendar-check"/></svg></i>Agendar aula experimental<i class="ph-bold ph-arrow-right seta" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-arrow-right"/></svg></i></a>
+          <a href="#aula-experimental" class="botao botao--principal"><i class="ph-bold ph-calendar-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-calendar-check"/></svg></i>Agendar aula experimental</a>
           <a href="#planos" class="botao botao--secundario">Ver planos</a>
         </div>
         <p class="nota-pendente"><i class="ph-bold ph-info" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-info"/></svg></i>Texto provisório: será substituído pelos textos institucionais aprovados pela academia.</p>
@@ -148,6 +152,7 @@
 
     <!-- 02 · ESTRUTURA · fase 2: séries -->
     <section class="capitulo capitulo--estrutura" id="estrutura" data-capitulo="estrutura" aria-labelledby="titulo-estrutura">
+      <span class="corte__linha" aria-hidden="true"></span>
       <div class="container">
         <header class="secao__cabecalho">
           <p class="rotulo"><span class="serie">Série 02 / 06</span>Conheça por dentro</p>
@@ -155,12 +160,20 @@
           <p class="texto-corpo">Veja os espaços da academia em fotos reais.</p>
         </header>
 
-        <div class="carrossel entra" data-carrossel="fotosEstrutura" data-pendente="Fotos reais da estrutura" aria-roledescription="carrossel" aria-label="Fotos da estrutura"></div>
+      </div>
 
-        <header class="secao__cabecalho secao__cabecalho--sub">
-          <h3 class="titulo-bloco"><span class="selo-icone" aria-hidden="true"><i class="ph-fill ph-images"><svg focusable="false"><use href="#ph-fill-images"/></svg></i></span>Equipamentos e ambientes</h3>
-        </header>
-        <div class="carrossel entra" data-carrossel="fotosEquipamentos" data-pendente="Fotos dos equipamentos e ambientes" aria-roledescription="carrossel" aria-label="Fotos dos equipamentos"></div>
+      <!-- Pista horizontal: ao rolar a página para baixo, as fotos passam de lado; no fim, a rolagem segue para baixo -->
+      <div class="pista" data-pista role="region" aria-label="Fotos da estrutura, dos equipamentos e dos ambientes">
+        <div class="pista__visor">
+          <div class="pista__trilha">
+            <div class="pista__grupo" data-pista-fotos="fotosEstrutura" data-nome="Estrutura" data-inicio="0" data-pendente="Fotos reais da estrutura"></div>
+            <div class="pista__divisor">
+              <h3 class="titulo-bloco"><span class="selo-icone" aria-hidden="true"><i class="ph-fill ph-images"><svg focusable="false"><use href="#ph-fill-images"/></svg></i></span>Equipamentos e ambientes</h3>
+            </div>
+            <div class="pista__grupo" data-pista-fotos="fotosEquipamentos" data-nome="Equipamentos" data-inicio="0" data-pendente="Fotos dos equipamentos e ambientes"></div>
+          </div>
+          <div class="pista__barra" aria-hidden="true"><span></span></div>
+        </div>
       </div>
     </section>
 
@@ -291,6 +304,17 @@
               <h3 class="titulo-cartao"><span class="selo-icone" aria-hidden="true"><i class="ph-fill ph-whatsapp-logo"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i></span>Contato</h3>
               <p>Recepção pelo WhatsApp: dúvidas sobre planos, horários, serviços e funcionamento.</p>
               <button type="button" class="botao botao--whatsapp" data-whatsapp="Olá! Tenho uma dúvida sobre a Rummofit."><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i>Falar com a recepção</button>
+            </div>
+          </div>
+
+          <!-- Localização: mapa do Google com o endereço de js/config.js -->
+          <div class="mapa entra" id="localizacao">
+            <div class="mapa__moldura" id="mapa-moldura">
+              <p class="mapa__aviso">Mapa indisponível sem internet. Use o botão abaixo para abrir no Google Maps.</p>
+            </div>
+            <div class="mapa__rodape">
+              <p class="icone-texto mapa__endereco"><i class="ph-fill ph-map-pin" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-map-pin"/></svg></i><span id="mapa-endereco"></span></p>
+              <div class="acoes" id="mapa-acoes"></div>
             </div>
           </div>
         </div>

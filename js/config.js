@@ -16,6 +16,12 @@ window.RUMMOFIT = {
   // Link do Google Maps (busca pelo endereço acima)
   mapaUrl: "https://www.google.com/maps/search/?api=1&query=R.+13+de+Maio%2C+103+-+Centro%2C+Vic%C3%AAncia+-+PE%2C+55850-000",
 
+  // Mapa mostrado na seção "Horários e local" (Google Maps incorporado, pelo endereço acima)
+  mapaIncorporado: "https://www.google.com/maps?q=R.+13+de+Maio,+103+-+Centro,+Vic%C3%AAncia+-+PE,+55850-000&output=embed&hl=pt-BR&z=17",
+
+  // Rota até a academia (abre o Google Maps já com o destino)
+  mapaRota: "https://www.google.com/maps/dir/?api=1&destination=R.+13+de+Maio%2C+103+-+Centro%2C+Vic%C3%AAncia+-+PE%2C+55850-000",
+
   horarios: [
     { dias: "Segunda a sexta", horario: "06:00 às 21:30" },
     { dias: "Sábado", horario: "06:00 às 13:00" },

@@ -39,7 +39,9 @@
   /* ---------- Logotipo ---------- */
   if (!vazio(dados.logo)) {
     var marca = document.getElementById("marca");
-    marca.innerHTML = '<img class="marca__logo" src="' + esc(dados.logo) + '" alt="" width="264" height="40">';
+    var imgMarca = marca.querySelector(".marca__logo");   // troca só a imagem: o lema em movimento fica
+    if (imgMarca) imgMarca.src = dados.logo;
+    else marca.insertAdjacentHTML("afterbegin", '<img class="marca__logo" src="' + esc(dados.logo) + '" alt="" width="264" height="40">');
   }
 
   /* ---------- Listas de conteúdo ---------- */
@@ -98,6 +100,28 @@
       (dados.mapaUrl ? '<a class="botao botao--secundario" href="' + esc(dados.mapaUrl) + '" target="_blank" rel="noopener">Abrir no mapa' + icone("bold", "arrow-up-right") + "</a>" : "");
     document.getElementById("rodape-endereco").textContent = dados.endereco;
   }
+
+  /* Mapa da localização */
+  var moldura = document.getElementById("mapa-moldura");
+  if (moldura) {
+    var mapaEnd = document.getElementById("mapa-endereco");
+    if (mapaEnd) mapaEnd.textContent = vazio(dados.endereco) ? "Pendente: endereço da academia." : dados.endereco;
+    if (dados.mapaIncorporado && navigator.onLine !== false) {   // sem internet fica o aviso e os botões
+      var quadro = document.createElement("iframe");
+      quadro.src = dados.mapaIncorporado;
+      quadro.title = "Mapa com a localização da Rummofit" + (vazio(dados.endereco) ? "" : ": " + dados.endereco);
+      quadro.loading = "lazy";
+      quadro.referrerPolicy = "no-referrer-when-downgrade";
+      quadro.setAttribute("allowfullscreen", "");
+      moldura.appendChild(quadro);
+    }
+    var mapaAcoes = document.getElementById("mapa-acoes");
+    if (mapaAcoes) {
+      mapaAcoes.innerHTML =
+        (dados.mapaRota ? '<a class="botao botao--principal" href="' + esc(dados.mapaRota) + '" target="_blank" rel="noopener">' + icone("fill", "map-pin") + "Como chegar</a>" : "") +
+        (dados.mapaUrl ? '<a class="botao botao--secundario" href="' + esc(dados.mapaUrl) + '" target="_blank" rel="noopener">Abrir no Google Maps' + icone("bold", "arrow-up-right") + "</a>" : "");
+    }
+  }
   document.getElementById("ano").textContent = new Date().getFullYear();
 
   /* Perguntas frequentes */
@@ -127,6 +151,169 @@
      Com a GSAP carregada, a passagem usa a curva da marca; sem ela, rolagem nativa. */
   var mqMov = window.matchMedia("(prefers-reduced-motion: reduce)");
   function dois(n) { return (n < 10 ? "0" : "") + n; }
+  /* ---------- Pista horizontal de fotos (Estrutura e ambiente) ----------
+     Monta as fotos em uma faixa; o movimento lateral ligado à rolagem fica no js/home.js.
+     Cada foto tem um rótulo curto acima (como "Estrutura · 01") e o selo "Foto de referência". */
+  document.querySelectorAll("[data-pista-fotos]").forEach(function (grupo) {
+    var fotos = dados[grupo.getAttribute("data-pista-fotos")] || [];
+    var nome = grupo.getAttribute("data-nome") || "";
+    var rotuloPendente = grupo.getAttribute("data-pendente") || "Fotos";
+    grupo.innerHTML = (fotos.length ? fotos : [null, null, null]).map(function (f, i) {
+      var legenda = '<figcaption class="pista__legenda"><span>' + esc(nome) + " · " + dois(i + 1) + "</span>" +
+        (f && f.legenda ? '<span class="pista__selo">' + esc(f.legenda) + "</span>" : "") +
+        (f && f.amostra ? '<span class="pista__amostra">Amostra provisória</span>' : "") + "</figcaption>";
+      var corpo = f
+        ? '<div class="pista__foto"><img src="' + esc(f.src) + '" alt="' + esc(f.alt || f.legenda || "") + '" draggable="false" decoding="async"></div>'
+        : '<div class="pista__foto pista__foto--pendente"><strong>Pendente</strong><p>' + esc(rotuloPendente) + " (espaço " + (i + 1) + ")</p></div>";
+      return '<figure class="pista__quadro">' + legenda + corpo + "</figure>";
+    }).join("");
+  });
+
+  /* ---------- Letras que rolam (inspirado no site do Lando Norris) ----------
+     No menu e nos botões: ao passar o mouse (ou focar pelo teclado), cada letra sobe e a mesma
+     palavra entra por baixo, letra por letra. O texto real fica para leitores de tela;
+     as letras animadas ficam escondidas deles. Movimento reduzido: nada se move (regra no CSS). */
+  function rolarTexto(alvo) {
+    if (alvo.classList.contains("rola-alvo")) return;
+    Array.prototype.slice.call(alvo.childNodes).forEach(function (no) {
+      if (no.nodeType !== 3 || !no.nodeValue.trim()) return;
+      var texto = no.nodeValue.trim(), n = 0;
+      var caixa = document.createElement("span");
+      caixa.className = "rola";
+      caixa.innerHTML = '<span class="sr-only">' + esc(texto) + '</span><span class="rola__linha" aria-hidden="true">' +
+        texto.split(/\s+/).map(function (palavra) {          // cada palavra recorta as próprias letras e pode quebrar linha
+          return '<span class="rola__p">' + palavra.split("").map(function (c) {
+            return '<span class="rola__c" style="--i:' + (n++) + '">' + esc(c) + "</span>";
+          }).join("") + "</span>";
+        }).join(" ") + "</span>";
+      alvo.replaceChild(caixa, no);
+    });
+    if (alvo.querySelector(".rola")) alvo.classList.add("rola-alvo");
+  }
+  document.querySelectorAll(".menu a, .botao").forEach(rolarTexto);
+
+  /* ---------- Galerias com corte diagonal (Estrutura e ambiente) ----------
+     Uma foto por vez. A troca acontece só quando a pessoa age sobre a foto:
+     - mouse sobre a foto + roda: troca (para baixo = próxima, para cima = anterior). Fora da foto,
+       a roda só rola a página. Na primeira/última foto, a roda volta a rolar a página;
+     - clique com o botão esquerdo: próxima (da última volta para a primeira);
+     - toque: deslizar para os lados troca; tocar passa para a próxima; deslizar para cima/baixo rola a página;
+     - teclado: com o foco na foto, ← → (ou Enter/Espaço para a próxima); os traços levam a cada foto.
+     A nova foto entra por uma borda inclinada de 8° que atravessa o quadro, com fio amarelo;
+     as fotos não se movem, só a máscara. Movimento reduzido: troca imediata. Sem JS: fotos em lista. */
+  document.querySelectorAll("[data-sequencia]").forEach(function (raiz) {
+    var fotos = dados[raiz.getAttribute("data-sequencia")] || [];
+    var rotuloPendente = raiz.getAttribute("data-pendente");
+    var n = fotos.length || 3;
+    var nome = raiz.getAttribute("aria-label") || "Fotos";
+    var quadros = (fotos.length ? fotos : [1, 2, 3]).map(function (f, i) {
+      var rot = 'role="group" aria-roledescription="foto" aria-label="Foto ' + (i + 1) + " de " + n + '"';
+      if (!fotos.length) return '<div class="sequencia__quadro sequencia__quadro--pendente" ' + rot + "><strong>Pendente</strong><p>" + esc(rotuloPendente) + " (espaço " + f + ")</p></div>";
+      return '<figure class="sequencia__quadro" ' + rot + '><img src="' + esc(f.src) + '" alt="' + esc(f.alt || f.legenda || "") + '" loading="lazy" draggable="false">' +
+        (f.amostra ? '<span class="provisorio carrossel__selo">Amostra provisória</span>' : "") +
+        (f.legenda ? '<figcaption class="carrossel__legenda">' + esc(f.legenda) + "</figcaption>" : "") + "</figure>";
+    });
+    raiz.innerHTML =
+      '<div class="sequencia__palco" tabindex="0" data-lenis-prevent aria-label="' + esc(nome) + ': role sobre a foto, clique ou use as setas para trocar">' +
+        quadros.join("") + '<span class="sequencia__linha" aria-hidden="true"></span></div>' +
+      '<div class="carrossel__controles sequencia__controles">' +
+        '<p class="carrossel__contador" aria-live="polite"><span class="carrossel__n">01</span><span class="carrossel__de">/ ' + dois(n) + "</span></p>" +
+        '<div class="carrossel__series" role="group" aria-label="Escolher a foto">' + quadros.map(function (_, i) {
+          return '<button type="button" class="carrossel__ponto carrossel__serie" aria-label="Ver a foto ' + (i + 1) + " de " + n + '"><span class="carrossel__carga"></span></button>';
+        }).join("") + "</div>" +
+        '<p class="carrossel__dica" aria-hidden="true"><span class="linhas-velocidade linhas-velocidade--mini"><span></span><span></span><span></span></span>' +
+          '<span class="dica-mouse">Role sobre a foto ou clique para trocar</span><span class="dica-toque">Deslize ou toque na foto para trocar</span></p>' +
+      "</div>";
+    raiz.classList.add("sequencia--galeria");
+
+    var palco = raiz.querySelector(".sequencia__palco");
+    var itens = raiz.querySelectorAll(".sequencia__quadro");
+    var linha = raiz.querySelector(".sequencia__linha");
+    var pontos = raiz.querySelectorAll(".carrossel__ponto");
+    var numero = raiz.querySelector(".carrossel__n");
+    var mqRed = window.matchMedia("(prefers-reduced-motion: reduce)");
+    var atual = 0, animando = false, acumulado = 0, ultimaTroca = 0;
+
+    function mascara(el, y1, y2, de) {   // de cima (true) ou de baixo: área visível da foto
+      el.style.clipPath = de
+        ? "polygon(0 0, 100% 0, 100% " + y2.toFixed(1) + "px, 0 " + y1.toFixed(1) + "px)"
+        : "polygon(0 " + y1.toFixed(1) + "px, 100% " + y2.toFixed(1) + "px, 100% 100%, 0 100%)";
+    }
+    function marcar() {
+      pontos.forEach(function (p, j) { p.setAttribute("aria-current", String(j === atual)); p.classList.toggle("carrossel__ponto--feito", j < atual); });
+      numero.textContent = dois(atual + 1);
+      itens.forEach(function (q, j) {
+        q.classList.toggle("sequencia__quadro--atual", j === atual);
+        q.setAttribute("aria-hidden", String(j !== atual));
+      });
+    }
+    function ir(alvo) {
+      alvo = Math.max(0, Math.min(n - 1, alvo));
+      if (alvo === atual || animando) return false;
+      var novo = itens[alvo], frente = alvo > atual;
+      itens.forEach(function (q) { q.style.zIndex = ""; });
+      itens[atual].style.zIndex = "1"; novo.style.zIndex = "2";
+      var antigo = atual;
+      atual = alvo; marcar();
+      if (mqRed.matches) { novo.style.clipPath = "none"; itens[antigo].style.zIndex = ""; return true; }
+      var W = palco.clientWidth, H = palco.clientHeight, queda = W * Math.tan(8 * Math.PI / 180);
+      var t0 = performance.now(), dur = 720;
+      animando = true; linha.style.opacity = "1";
+      (function passo(t) {
+        var k = Math.min(1, (t - t0) / dur);
+        var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        var y1, y2;
+        if (frente) {           // a próxima sobe de baixo para cima
+          y1 = (1 - e) * (H + queda); y2 = y1 - queda;
+          mascara(novo, y1, y2, false);
+        } else {                // a anterior desce de cima para baixo
+          y2 = e * (H + queda); y1 = y2 - queda;
+          mascara(novo, y1, y2, true);
+        }
+        linha.style.clipPath = "polygon(0 " + (y1 - 2).toFixed(1) + "px, 100% " + (y2 - 2).toFixed(1) + "px, 100% " + (y2 + 2).toFixed(1) + "px, 0 " + (y1 + 2).toFixed(1) + "px)";
+        if (k < 1) requestAnimationFrame(passo);
+        else { novo.style.clipPath = "none"; itens[antigo].style.zIndex = ""; linha.style.opacity = "0"; animando = false; ultimaTroca = performance.now(); }
+      })(t0);
+      return true;
+    }
+
+    /* Roda do mouse: só sobre a foto. Nas pontas, deixa a página rolar. */
+    palco.addEventListener("wheel", function (e) {
+      if (e.ctrlKey) return;                                    // zoom do navegador
+      var dir = e.deltaY > 0 ? 1 : e.deltaY < 0 ? -1 : 0;
+      if (!dir) return;
+      var temPara = dir > 0 ? atual < n - 1 : atual > 0;
+      if (!temPara && !animando) return;                         // fim da galeria: rola a página
+      e.preventDefault();
+      if (animando || performance.now() - ultimaTroca < 250) { acumulado = 0; return; }
+      acumulado += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
+      if (Math.abs(acumulado) >= 40) { acumulado = 0; ir(atual + dir); }
+    }, { passive: false });
+    palco.addEventListener("mouseleave", function () { acumulado = 0; });
+
+    /* Clique (botão esquerdo) e toque */
+    var inicio = null;
+    palco.addEventListener("pointerdown", function (e) { if (e.button === 0) inicio = { x: e.clientX, y: e.clientY, tipo: e.pointerType }; });
+    palco.addEventListener("pointerup", function (e) {
+      if (!inicio || e.button !== 0) return;
+      var dx = e.clientX - inicio.x, dy = e.clientY - inicio.y, tipo = inicio.tipo; inicio = null;
+      if (tipo === "touch" && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { ir(atual + (dx < 0 ? 1 : -1)); return; }
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) ir(atual < n - 1 ? atual + 1 : 0);
+    });
+    palco.addEventListener("pointercancel", function () { inicio = null; });
+
+    /* Teclado */
+    palco.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); ir(atual + 1); }
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); ir(atual - 1); }
+      else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); ir(atual < n - 1 ? atual + 1 : 0); }
+      else if (e.key === "Home") { e.preventDefault(); ir(0); }
+      else if (e.key === "End") { e.preventDefault(); ir(n - 1); }
+    });
+    pontos.forEach(function (p, j) { p.addEventListener("click", function () { ir(j); }); });
+    marcar();
+  });
+
   document.querySelectorAll("[data-carrossel]").forEach(function (raiz) {
     var fotos = dados[raiz.getAttribute("data-carrossel")] || [];
     var rotuloPendente = raiz.getAttribute("data-pendente");
