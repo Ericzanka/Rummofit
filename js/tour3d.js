@@ -203,10 +203,10 @@ function pisoPlano(w, d, x, z, y, material) {
 }
 const tMad = texMadeira.clone(); tMad.repeat.set(3, 2); tMad.needsUpdate = true;
 // madeira (planta do dono): da entrada até a metade da escada da frente, e do meio do salão até o fim da escada do fundo
-const ZMad1 = 6.4, ZMad2 = 0.9, ZMad3 = -6.0;
+const ZMad1 = 6.4, ZMad2 = -0.8, ZMad3 = -6.0;   // a 2ª faixa de madeira ficou um pouco menor (pedido do dono)
 const matMad = new THREE.MeshStandardMaterial({ map: tMad, roughness: 0.55 });
 pisoPlano(L, Z1 - ZMad1, 0, (Z1 + ZMad1) / 2, 0.003, matMad);
-const tMad2 = texMadeira.clone(); tMad2.repeat.set(3, 2.6); tMad2.needsUpdate = true;
+const tMad2 = texMadeira.clone(); tMad2.repeat.set(3, 1.9); tMad2.needsUpdate = true;
 pisoPlano(L, ZMad2 - ZMad3, 0, (ZMad2 + ZMad3) / 2, 0.003, new THREE.MeshStandardMaterial({ map: tMad2, roughness: 0.55 }));
 const tBor = texBorracha.clone(); tBor.repeat.set(10, 26); tBor.needsUpdate = true;
 pisoPlano(L, Z1 - Z0, 0, 0, 0, new THREE.MeshStandardMaterial({ map: tBor, roughness: 0.95 }));                   // borracha de base (aparece fora das faixas de madeira)
@@ -392,18 +392,35 @@ const bandeira = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.77), new THREE.Me
   c.fillStyle = "#002776"; c.beginPath(); c.arc(w / 2, h / 2, 52, 0, 7); c.fill();
 }) }));
 bandeira.position.set(XE + 0.02, 2.0, 6.3); bandeira.rotation.y = rE; cena.add(bandeira); pEsq.extras.push(bandeira);
-// catraca biométrica (pedestal com três braços e leitor no topo)
-const ZCat = 7.4;
-const catraca = grupo(XCat, 0, ZCat, 0);
-const inox = mat(0xc7cacd, { metalness: 0.8, roughness: 0.28 });
-caixa(0.2, 0.84, 0.28, C.preto, 0.02, 0.42, 0, catraca);                       // coluna preta
-const cabeca = caixa(0.27, 0.24, 0.52, inox, 0, 0.94, 0, catraca);             // cabeça de inox
-const tampo = caixa(0.27, 0.03, 0.4, inox, 0, 1.08, 0.04, catraca); tampo.rotation.x = -0.32;   // tampo inclinado
-caixa(0.12, 0.012, 0.11, C.preto, 0, 1.105, 0.1, catraca).rotation.x = -0.32;  // leitor biométrico
-const luzLeitor = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.006, 0.06), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.7, 1).multiplyScalar(1.8) })); luzLeitor.position.set(0, 1.115, 0.1); luzLeitor.rotation.x = -0.32; catraca.add(luzLeitor);
-const rotor = grupo(-0.15, 0.95, 0, 0, catraca); rotor.rotation.z = Math.PI / 2 + 0.7;
-cil(0.05, 0.05, 0.06, 10, inox, 0, 0, 0, rotor);
-for (let i = 0; i < 3; i++) { const piv = grupo(0, 0, 0, 0, rotor); piv.rotation.x = (i * Math.PI * 2) / 3; cil(0.02, 0.02, 0.52, 8, inox, 0, 0.27, 0, piv); }
+// catraca biométrica (modelo da foto do dono): coluna preta alta, cabeça preta com acabamento prateado,
+// tela e leitor de digital em cima, cubo cromado e três braços de inox. Encostada na lateral do balcão,
+// com os braços virados para a direita, sobre a passagem.
+const ZCat = 8.6;    // no meio do comprimento do balcão
+const catraca = grupo(XB + 0.12, 0, ZCat, 0);
+const pretoCat = mat(0x19191b, { metalness: 0.3, roughness: 0.55 });
+const inox = mat(0xd3d6d9, { metalness: 0.55, roughness: 0.25 });
+caixa(0.2, 0.86, 0.3, pretoCat, 0, 0.43, 0, catraca);                              // coluna
+caixa(0.006, 0.7, 0.2, 0x2a2a2d, 0.101, 0.42, 0, catraca, false);                  // tampa lateral da coluna
+caixa(0.34, 0.2, 0.42, pretoCat, 0.04, 1.0, 0, catraca);                           // cabeça
+const chanfro = caixa(0.2, 0.14, 0.42, pretoCat, 0.13, 0.86, 0, catraca); chanfro.rotation.z = 0.75;   // parte de baixo inclinada da cabeça
+[[0.21, 1.1], [-0.13, 1.1]].forEach(([x, y]) => caixa(0.012, 0.012, 0.42, 0x9fa3a8, x, y, 0, catraca, false));   // frisos prateados
+caixa(0.34, 0.012, 0.012, 0x9fa3a8, 0.04, 1.1, 0.21, catraca, false); caixa(0.34, 0.012, 0.012, 0x9fa3a8, 0.04, 1.1, -0.21, catraca, false);
+const tela = new THREE.Mesh(new THREE.PlaneGeometry(0.15, 0.1), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.55, 1).multiplyScalar(1.6) }));
+tela.rotation.x = -Math.PI / 2; tela.rotation.z = Math.PI / 2; tela.position.set(0.02, 1.101, -0.08); catraca.add(tela);
+caixa(0.06, 0.02, 0.06, 0x0d0d0e, 0.06, 1.11, 0.12, catraca, false);                // leitor de digital
+const luzLeitor = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.004, 0.035), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.3, 0.7, 1).multiplyScalar(2) }));
+luzLeitor.position.set(0.06, 1.122, 0.12); catraca.add(luzLeitor);
+// cubo cromado e braços: o eixo desce em diagonal para a passagem; um braço fica na horizontal, bloqueando
+const centro = new THREE.Vector3(0.2, 0.86, 0);
+const eixo = new THREE.Vector3(1, -1, 0).normalize();
+const cubo = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.035, 0.1, 12), inox);
+cubo.position.copy(centro); cubo.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), eixo.clone().negate()); cubo.castShadow = true; catraca.add(cubo);
+for (let i = 0; i < 3; i++) {
+  const dir = new THREE.Vector3(1, 0, 0).applyQuaternion(new THREE.Quaternion().setFromAxisAngle(eixo, (i * Math.PI * 2) / 3));
+  const braco = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.52, 10), inox);
+  braco.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir); braco.position.copy(centro).addScaledVector(dir, 0.29); braco.castShadow = true; catraca.add(braco);
+  const ponta = new THREE.Mesh(new THREE.CylinderGeometry(0.021, 0.021, 0.02, 10), mat(0x111111)); ponta.quaternion.copy(braco.quaternion); ponta.position.copy(centro).addScaledVector(dir, 0.55); catraca.add(ponta);
+}
 // cerca de metal: fecha o corredor de entrada para só passar pela catraca
 const matCerca = mat(0x141416, { metalness: 0.45, roughness: 0.45 });
 function cerca(xa, za, xb, zb, h = 1.0) {
@@ -416,10 +433,10 @@ function cerca(xa, za, xb, zb, h = 1.0) {
   for (let i = 1; i < nb; i++) caixa(0.014, h - 0.1, 0.014, matCerca, 0, (h + 0.06) / 2, -comp / 2 + (i * comp) / nb, g, false);
   return g;
 }
-cerca(XB, ZCat, XCat - 0.72, ZCat);                // do balcão até a catraca
-cerca(XCat + 0.17, ZCat, XC, ZCat);                // da catraca até a linha da coluna
+cerca(XB + 0.82, ZCat, XC, ZCat);                  // da passagem da catraca até a linha da coluna
 cerca(XC, ZCat, XC, Z1 - 0.35);                    // da coluna para dentro: separa o corredor da área de treino
 cerca(XC2, Z1 - 0.35, X1 - 0.12, Z1 - 0.35);       // por dentro da fachada, atrás da floreira: a abertura das flores fica só para ventilação
+cerca(XC, Z1 - 0.35, XC2, Z1 - 0.35);               // por dentro da coluna de pedra: fecha o trecho entre as duas cercas
 
 // ---------- escada para o mezanino da frente (perto do balcão) ----------
 const escF = grupo(X0 + 0.6, 0, 0);
