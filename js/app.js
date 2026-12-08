@@ -169,6 +169,14 @@
     }).join("");
   });
 
+  /* ---------- Tour 3D: plano B ----------
+     O passeio é um módulo (js/tour3d.js). Se ele não carregar (por exemplo, abrindo o arquivo direto do
+     computador, sem servidor, ou sem internet para o Three.js), os cartões aparecem em sequência com as imagens paradas. */
+  var secTour = document.querySelector("[data-tour]");
+  if (secTour) window.addEventListener("load", function () {
+    setTimeout(function () { if (!secTour.dataset.tourCarregado) secTour.classList.add("tour--estatico"); }, 1500);
+  });
+
   /* ---------- Letras que rolam (inspirado no site do Lando Norris) ----------
      No menu e nos botões: ao passar o mouse (ou focar pelo teclado), cada letra sobe e a mesma
      palavra entra por baixo, letra por letra. O texto real fica para leitores de tela;

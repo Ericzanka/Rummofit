@@ -840,3 +840,106 @@ i[class*="ph-"] svg { width: 100%; height: 100%; fill: currentColor; }
     color-mix(in srgb, var(--cor-fundo) 45%, transparent) calc(var(--topo-solido) + 420px));
 }
 .corte-vivo .capitulo--estrutura { --topo-solido: calc(var(--corte-o, 0px) + var(--corte)); }
+
+/* =========================================================
+   CONSTELAÇÃO NO TÍTULO DA CAPA (js/home.js)
+   Perto do cursor, a camada cheia (::after) ganha buracos e a camada de contorno (::before)
+   aparece só neles; o canvas desenha os pontos ligados sobre as bordas das letras.
+   ========================================================= */
+.titulo-vivo { --b1: -999px -999px; --b2: -999px -999px; --b3: -999px -999px; --r1: .1px; --r2: .1px; --r3: .1px; }
+.anima .titulo-vivo::after {
+  -webkit-mask-image:
+    radial-gradient(circle var(--r1) at var(--b1), transparent 55%, #000 100%),
+    radial-gradient(circle var(--r2) at var(--b2), transparent 55%, #000 100%),
+    radial-gradient(circle var(--r3) at var(--b3), transparent 55%, #000 100%);
+  -webkit-mask-composite: source-in, source-in;
+  mask-image:
+    radial-gradient(circle var(--r1) at var(--b1), transparent 55%, #000 100%),
+    radial-gradient(circle var(--r2) at var(--b2), transparent 55%, #000 100%),
+    radial-gradient(circle var(--r3) at var(--b3), transparent 55%, #000 100%);
+  mask-composite: intersect;
+}
+.anima .titulo-vivo::before {
+  content: attr(data-texto); content: attr(data-texto) / "";
+  position: absolute; inset: 0; pointer-events: none;
+  color: transparent; -webkit-text-stroke: 1.5px var(--branco-100); text-shadow: none;
+  -webkit-mask-image:
+    radial-gradient(circle var(--r1) at var(--b1), #000 55%, transparent 100%),
+    radial-gradient(circle var(--r2) at var(--b2), #000 55%, transparent 100%),
+    radial-gradient(circle var(--r3) at var(--b3), #000 55%, transparent 100%);
+  mask-image:
+    radial-gradient(circle var(--r1) at var(--b1), #000 55%, transparent 100%),
+    radial-gradient(circle var(--r2) at var(--b2), #000 55%, transparent 100%),
+    radial-gradient(circle var(--r3) at var(--b3), #000 55%, transparent 100%);
+  mask-composite: add;
+}
+.constelacao { position: absolute; left: -90px; top: -90px; pointer-events: none; z-index: 4; }
+@media (prefers-reduced-motion: reduce) { .constelacao { display: none; } }
+
+/* =========================================================
+   TOUR 3D (js/tour3d.js)
+   O palco com o canvas fica preso na tela; os cartões de cada espaço passam por cima, um por tela.
+   A câmera acompanha a rolagem e para em cada espaço enquanto o cartão dele está no meio.
+   Sem JS, movimento reduzido ou sem WebGL (.tour--estatico): cartões em sequência, com imagem parada.
+   ========================================================= */
+.capitulo--tour { --cor-fundo: var(--grafite-950); padding-bottom: var(--corte); }
+.tour__aviso { display: flex; align-items: center; gap: 8px; margin: var(--esp-3) 0 0; font-size: .875rem; color: var(--cinza-300); }
+.tour__aviso i { color: var(--amarelo-500); font-size: 1rem; flex: none; }
+.tour { position: relative; margin-top: var(--esp-6); }
+.tour__palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0d0d0e; }
+.tour__tela { display: block; width: 100%; height: 100%; }
+.tour__carregando { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; color: var(--cinza-300); font-size: .9rem; }
+.tour--vivo .tour__carregando { display: none; }
+.tour__etapas { list-style: none; margin: -100vh 0 0; margin-top: -100svh; padding: 0; position: relative; z-index: 2; }
+.tour__etapa {
+  min-height: 100vh; min-height: 100svh; display: flex; align-items: center;
+  padding: calc(var(--altura-topo) + var(--esp-4)) max(var(--margem), calc((100vw - var(--largura)) / 2)) var(--esp-5);
+  pointer-events: none;
+}
+.tour__etapa:last-child { min-height: 120svh; }
+.tour__cartao {
+  pointer-events: auto; width: min(420px, 100%); padding: var(--esp-5);
+  background: rgba(18, 18, 19, .84); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--grafite-700); border-left: 3px solid var(--amarelo-500); border-radius: var(--raio-painel);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  opacity: .3; transform: translateY(14px); transition: opacity 450ms ease, transform 450ms var(--curva);
+}
+.tour__etapa.ativa .tour__cartao { opacity: 1; transform: none; }
+.tour__num { margin: 0 0 8px; font-family: var(--fonte-titulo); font-weight: 700; font-size: .75rem; letter-spacing: .12em; color: var(--amarelo-500); }
+.tour__cartao h3 { margin: 0 0 10px; font-family: var(--fonte-titulo); font-size: clamp(1.3rem, 2.2vw, 1.75rem); line-height: 1.1; color: var(--branco-100); }
+.tour__cartao p { margin: 0; color: var(--cinza-300); line-height: 1.55; }
+.tour__cartao .botao { margin-top: var(--esp-4); }
+.tour__pendente { margin-top: 12px !important; font-size: .85rem; }
+.tour__pendente strong { color: var(--amarelo-500); margin-right: 6px; }
+.tour__img { display: none; }
+/* mapa dos espaços: à direita, acompanhando a rolagem */
+.tour__mapa { position: absolute; top: 0; bottom: 0; right: max(var(--margem), calc((100vw - var(--largura)) / 2)); z-index: 3; pointer-events: none; }
+.tour__mapa ol { position: sticky; top: 50%; transform: translateY(-50%); list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; pointer-events: auto; }
+.tour__mapa button {
+  display: flex; align-items: center; justify-content: flex-end; gap: 10px; width: 100%; min-height: 44px; padding: 0;
+  border: 0; background: none; color: var(--cinza-300); font: inherit; font-size: .8rem; cursor: pointer; text-align: right;
+}
+.tour__mapa-num { font-family: var(--fonte-titulo); font-weight: 700; font-size: .72rem; letter-spacing: .08em; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--grafite-700); background: rgba(18, 18, 19, .7); order: 2; }
+.tour__mapa-nome { opacity: 0; transform: translateX(6px); transition: opacity 250ms ease, transform 250ms ease; white-space: nowrap; text-shadow: 0 1px 8px rgba(0, 0, 0, .8); }
+.tour__mapa button:hover .tour__mapa-nome, .tour__mapa button:focus-visible .tour__mapa-nome, .tour__mapa button[aria-current] .tour__mapa-nome { opacity: 1; transform: none; color: var(--branco-100); }
+.tour__mapa button[aria-current] .tour__mapa-num { background: var(--amarelo-500); border-color: var(--amarelo-500); color: var(--grafite-950); }
+.tour__mapa button:focus-visible { outline: none; }
+.tour__mapa button:focus-visible .tour__mapa-num { outline: 3px solid var(--cor-foco); outline-offset: 2px; }
+@media (max-width: 760px) {
+  .tour__etapa { align-items: flex-end; padding-bottom: calc(var(--esp-5) + 64px); }   /* espaço para o botão do WhatsApp */
+  .tour__cartao { width: 100%; padding: var(--esp-4); }
+  .tour__mapa { display: none; }
+}
+/* modo parado: sem JS, movimento reduzido ou sem WebGL */
+html:not(.js) .tour__palco, .tour--estatico .tour__palco, html:not(.js) .tour__mapa, .tour--estatico .tour__mapa { display: none; }
+html:not(.js) .tour__etapas, .tour--estatico .tour__etapas { margin-top: 0; display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); padding: 0 max(var(--margem), calc((100vw - var(--largura)) / 2)) var(--esp-7); }
+html:not(.js) .tour__etapa, .tour--estatico .tour__etapa { min-height: 0; padding: 0; display: block; }
+html:not(.js) .tour__cartao, .tour--estatico .tour__cartao { width: 100%; height: 100%; opacity: 1; transform: none; }
+html:not(.js) .tour__img, .tour--estatico .tour__img { display: block; width: calc(100% + 2 * var(--esp-5)); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: calc(-1 * var(--esp-5)) calc(-1 * var(--esp-5)) var(--esp-4); border-radius: var(--raio-painel) var(--raio-painel) 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .tour__palco, .tour__mapa { display: none; }
+  .tour__etapas { margin-top: 0; display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); padding: 0 max(var(--margem), calc((100vw - var(--largura)) / 2)) var(--esp-7); }
+  .tour__etapa { min-height: 0; padding: 0; display: block; }
+  .tour__cartao { width: 100%; height: 100%; opacity: 1; transform: none; transition: none; }
+  .tour__img { display: block; width: calc(100% + 2 * var(--esp-5)); max-width: none; height: auto; aspect-ratio: 16 / 10; object-fit: cover; margin: calc(-1 * var(--esp-5)) calc(-1 * var(--esp-5)) var(--esp-4); border-radius: var(--raio-painel) var(--raio-painel) 0 0; }
+}

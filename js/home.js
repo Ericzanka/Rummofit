@@ -69,8 +69,152 @@
     clearTimeout(r._t); r._t = setTimeout(function () { r.classList.remove("ativo"); }, 1000);
   }
   if (window.matchMedia("(hover: hover)").matches) {
-    titulos.forEach(function (t) { t.addEventListener("mouseenter", function () { rastro(t); }); });
+    titulos.forEach(function (t) {
+      if (t.closest("#titulo-capa")) return;            // na capa, o título tem a constelação (abaixo)
+      t.addEventListener("mouseenter", function () { rastro(t); });
+    });
   }
+
+  /* ---------- Constelação no título da capa (inspirado no site da Pioneer) ----------
+     Perto do cursor, as letras cheias se abrem em contorno (máscara em CSS com três manchas que
+     giram e mudam de forma) e pontos de tamanhos variados aparecem sobre as bordas das letras,
+     ligados por linhas finas, como uma constelação. Os pontos são tirados do próprio desenho das
+     letras (Canvas 2D, sem biblioteca) e se reorganizam conforme o cursor anda.
+     No toque, aparece onde o dedo passa e some ao soltar. Movimento reduzido: título parado. */
+  (function constelacao() {
+    var carga = document.querySelector("#titulo-capa .titulo-carga");
+    if (!carga || NIVEL === "minimo") return;
+    var tela = document.createElement("canvas");
+    tela.className = "constelacao"; tela.setAttribute("aria-hidden", "true");
+    carga.appendChild(tela);
+    carga.classList.add("titulo-vivo");
+    var ctx = tela.getContext("2d");
+    var M = 90;                                   // margem do canvas em volta do título (px)
+    var pontos = [], tam = 100, R = 140, dpr = 1;
+    var cur = { x: -999, y: -999, sx: -999, sy: -999 }, ativo = false, intens = 0, raf = 0, soltarT = 0;
+
+    function rnd(s) { var x = Math.sin(s * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+
+    function amostrar() {
+      var rc = carga.getBoundingClientRect();
+      if (!rc.width) return;
+      var cs = getComputedStyle(carga);
+      tam = parseFloat(cs.fontSize) || 100;
+      R = Math.max(90, tam * 1.6);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var W = Math.ceil(rc.width + 2 * M), H = Math.ceil(rc.height + 2 * M);
+      tela.width = Math.round(W * dpr); tela.height = Math.round(H * dpr);
+      tela.style.width = W + "px"; tela.style.height = H + "px";
+      // desenha as letras num canvas fora da tela, cada uma no lugar onde o navegador a pôs
+      var off = document.createElement("canvas"); off.width = W; off.height = H;
+      var o = off.getContext("2d");
+      o.font = cs.fontWeight + " " + tam + "px " + cs.fontFamily;
+      o.fillStyle = "#fff";
+      var mH = o.measureText("H"), A = mH.fontBoundingBoxAscent || tam * 0.8, D = mH.fontBoundingBoxDescent || tam * 0.2;
+      var no = carga.firstChild;
+      if (!no || no.nodeType !== 3) return;
+      var texto = no.nodeValue, rg = document.createRange();
+      for (var i = 0; i < texto.length; i++) {
+        if (!texto[i].trim()) continue;
+        rg.setStart(no, i); rg.setEnd(no, i + 1);
+        var r = rg.getClientRects()[0]; if (!r) continue;
+        var base = r.top - rc.top + (r.height - (A + D)) / 2 + A;
+        o.fillText(cs.textTransform === "uppercase" ? texto[i].toUpperCase() : texto[i], r.left - rc.left + M, base + M);
+      }
+      var img = o.getImageData(0, 0, W, H).data, passo = Math.max(2, Math.round(tam / 45)), dd = 2;
+      function a(x, y) { return img[(y * W + x) * 4 + 3]; }
+      pontos = [];
+      var k = 0;
+      for (var y = dd; y < H - dd; y += passo) for (var x = dd; x < W - dd; x += passo) {
+        if (a(x, y) < 128) continue;
+        if (a(x - dd, y) >= 128 && a(x + dd, y) >= 128 && a(x, y - dd) >= 128 && a(x, y + dd) >= 128) continue;  // só a borda
+        k++;
+        if (rnd(k) > 0.5) continue;
+        var s = rnd(k + 0.5), solto = rnd(k + 0.7) < 0.14, ang = rnd(k + 0.9) * 6.283, dist = solto ? 8 + rnd(k + 1.3) * 22 : rnd(k + 1.1) * 4;
+        pontos.push({
+          x: x, y: y, ox: Math.cos(ang) * dist, oy: Math.sin(ang) * dist, f: rnd(k + 1.7) * 6.283,
+          r: s < 0.65 ? 1.2 + s * 1.4 : s < 0.93 ? 2.8 + (s - 0.65) * 6 : 4.8 + (s - 0.93) * 50,
+          amarelo: rnd(k + 2.1) < 0.07
+        });
+      }
+    }
+
+    function quadro(t) {
+      raf = 0;
+      var rc = carga.getBoundingClientRect();
+      intens += ((ativo ? 1 : 0) - intens) * 0.08;
+      if (cur.sx < -900) { cur.sx = cur.x; cur.sy = cur.y; }
+      cur.sx += (cur.x - cur.sx) * 0.18; cur.sy += (cur.y - cur.sy) * 0.18;
+      var cx = cur.sx - rc.left, cy = cur.sy - rc.top;        // relativo ao título
+      var seg = t / 1000;
+      // máscara: três manchas em volta do cursor que giram e mudam de tamanho
+      var rm = R * 0.7 * intens;
+      for (var b = 0; b < 3; b++) {
+        var an = seg * (0.7 + b * 0.35) + b * 2.1, dr = R * (0.16 + 0.06 * b);
+        carga.style.setProperty("--b" + (b + 1), (cx + Math.cos(an) * dr).toFixed(1) + "px " + (cy + Math.sin(an * 1.3) * dr * 0.7).toFixed(1) + "px");
+        carga.style.setProperty("--r" + (b + 1), Math.max(0.1, rm * (0.72 + 0.28 * Math.sin(seg * 1.7 + b * 1.9))).toFixed(1) + "px");
+      }
+      // constelação
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, tela.width, tela.height);
+      if (intens > 0.004) {
+        var px = cx + M, py = cy + M, vis = [];
+        for (var i = 0; i < pontos.length; i++) {
+          var p = pontos[i], dx = p.x - px, dy = p.y - py, d = Math.sqrt(dx * dx + dy * dy);
+          if (d > R) continue;
+          var w = Math.pow(1 - d / R, 1.1) * intens, em = (1 - d / R) * 10 / (d || 1);
+          vis.push({ x: p.x + p.ox + dx * em + Math.sin(seg * 1.4 + p.f) * 1.6, y: p.y + p.oy + dy * em + Math.cos(seg * 1.1 + p.f) * 1.6, w: w, p: p, n: 0 });
+        }
+        var L = Math.max(22, tam * 0.34);
+        ctx.lineWidth = 1;
+        for (var a1 = 0; a1 < vis.length; a1++) {
+          var u = vis[a1];
+          for (var a2 = a1 + 1; a2 < vis.length && u.n < 3; a2++) {
+            var v = vis[a2]; if (v.n >= 3) continue;
+            var ex = u.x - v.x, ey = u.y - v.y, e = ex * ex + ey * ey;
+            if (e > L * L) continue;
+            u.n++; v.n++;
+            ctx.strokeStyle = "rgba(245,245,245," + (0.6 * Math.min(u.w, v.w) * (1 - Math.sqrt(e) / L)).toFixed(3) + ")";
+            ctx.beginPath(); ctx.moveTo(u.x, u.y); ctx.lineTo(v.x, v.y); ctx.stroke();
+          }
+        }
+        for (var j = 0; j < vis.length; j++) {
+          var q = vis[j];
+          ctx.fillStyle = q.p.amarelo ? "rgba(252,199,6," + Math.min(1, q.w * 1.2).toFixed(3) + ")" : "rgba(245,245,245," + Math.min(0.95, q.w * 1.1).toFixed(3) + ")";
+          ctx.beginPath(); ctx.arc(q.x, q.y, q.p.r * (0.55 + 0.45 * q.w), 0, 6.283); ctx.fill();
+        }
+      }
+      if (ativo || intens > 0.004) raf = requestAnimationFrame(quadro);
+      else { intens = 0; carga.style.setProperty("--r1", "0.1px"); carga.style.setProperty("--r2", "0.1px"); carga.style.setProperty("--r3", "0.1px"); }
+    }
+    function acordar() { if (!raf) raf = requestAnimationFrame(quadro); }
+    function dentro(x, y) {
+      var rc = carga.getBoundingClientRect(), f = 30;
+      return x > rc.left - f && x < rc.right + f && y > rc.top - f && y < rc.bottom + f;
+    }
+    window.addEventListener("pointermove", function (e) {
+      if (mqReduzido.matches) return;
+      var den = dentro(e.clientX, e.clientY);
+      if (e.pointerType !== "mouse" && !e.buttons && !den) return;
+      cur.x = e.clientX; cur.y = e.clientY;
+      if (den !== ativo) { ativo = den; if (den && intens < 0.01) { cur.sx = cur.x; cur.sy = cur.y; } }
+      if (ativo) acordar();
+    }, { passive: true });
+    window.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" || mqReduzido.matches || !dentro(e.clientX, e.clientY)) return;
+      cur.x = cur.sx = e.clientX; cur.y = cur.sy = e.clientY; ativo = true; clearTimeout(soltarT); acordar();
+    }, { passive: true });
+    window.addEventListener("pointerup", function (e) {
+      if (e.pointerType === "mouse") return;
+      clearTimeout(soltarT); soltarT = setTimeout(function () { ativo = false; acordar(); }, 700);
+    }, { passive: true });
+    document.addEventListener("mouseleave", function () { ativo = false; acordar(); });
+    var tRs = 0;
+    window.addEventListener("resize", function () { clearTimeout(tRs); tRs = setTimeout(amostrar, 150); });
+    amostrar();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(amostrar);
+    window.addEventListener("load", amostrar);
+  })();
 
   var CORTE = { o: 0 };   // sobreposição (px) entre o Início e a Estrutura; definida pelo corte que atravessa
 

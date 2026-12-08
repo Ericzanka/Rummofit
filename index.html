@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">
   <!-- Rolagem suave (só no nível completo): Lenis 1.3.30 (MIT) -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.css">
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
@@ -84,6 +85,7 @@
 
       <nav class="menu" id="menu" aria-label="Seções do site">
         <a href="#estrutura">Estrutura</a>
+        <a href="#tour">Tour 3D</a>
         <a href="#modalidades">Modalidades</a>
         <a href="#equipe">Equipe</a>
         <a href="#eventos">Eventos</a>
@@ -174,6 +176,115 @@
           </div>
           <div class="pista__barra" aria-hidden="true"><span></span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- 02b · TOUR 3D · passeio pela academia guiado pela rolagem (js/tour3d.js) -->
+    <section class="capitulo capitulo--tour" id="tour" data-capitulo="estrutura" aria-labelledby="titulo-tour">
+      <div class="container">
+        <header class="secao__cabecalho">
+          <p class="rotulo">Tour 3D</p>
+          <h2 class="titulo-abertura" id="titulo-tour"><span class="titulo-carga" data-texto="Passeie pela Rummofit">Passeie pela Rummofit<span class="rastro" aria-hidden="true"><span></span><span></span><span></span><span></span></span></span></h2>
+          <p class="texto-corpo">Role a página para andar da fachada até o 1º andar.</p>
+          <p class="tour__aviso"><i class="ph-bold ph-info" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-info"/></svg></i>Ilustração 3D com medidas estimadas. Os aparelhos ainda serão colocados.</p>
+        </header>
+      </div>
+      <div class="tour" data-tour>
+        <div class="tour__palco" aria-hidden="true">
+          <canvas class="tour__tela"></canvas>
+          <p class="tour__carregando">Montando a academia…</p>
+        </div>
+        <ol class="tour__etapas">
+            <li class="tour__etapa" data-vista="fachada">
+              <article class="tour__cartao" aria-labelledby="tour-fachada">
+                <img class="tour__img" src="img/tour/fachada.jpg" alt="Ilustração 3D: Fachada" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">01 / 09</p>
+                <h3 id="tour-fachada">Fachada</h3>
+                <p>Na R. 13 de Maio, 103, no Centro de Vicência. O letreiro iluminado fica sobre a faixa preta, e há travas para bicicleta na calçada, em frente à floreira.</p>
+              </article>
+            </li>
+            <li class="tour__etapa" data-vista="entrada">
+              <article class="tour__cartao" aria-labelledby="tour-entrada">
+                <img class="tour__img" src="img/tour/entrada.jpg" alt="Ilustração 3D: Entrada" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">02 / 09</p>
+                <h3 id="tour-entrada">Entrada</h3>
+                <p>São duas aberturas com portas de enrolar. A entrada fica à esquerda da coluna de pedra.</p>
+              </article>
+            </li>
+            <li class="tour__etapa" data-vista="recepcao">
+              <article class="tour__cartao" aria-labelledby="tour-recepcao">
+                <img class="tour__img" src="img/tour/recepcao.jpg" alt="Ilustração 3D: Recepção e catraca" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">03 / 09</p>
+                <h3 id="tour-recepcao">Recepção e catraca</h3>
+                <p>O balcão fica à esquerda de quem entra. O acesso ao salão é pela catraca com biometria, e uma cerca de metal fecha o resto da entrada. Ao lado da catraca começa a escada para o 1º andar da frente.</p>
+              </article>
+            </li>
+            <li class="tour__etapa" data-vista="salao">
+              <article class="tour__cartao" aria-labelledby="tour-salao">
+                <img class="tour__img" src="img/tour/salao.jpg" alt="Ilustração 3D: Salão de treino" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">04 / 09</p>
+                <h3 id="tour-salao">Salão de treino</h3>
+                <p>O térreo tem pé-direito duplo entre os dois mezaninos, com faixas de piso de madeira e piso emborrachado.</p>
+                <p class="tour__pendente"><strong>Pendente</strong> Aparelhos deste espaço</p>
+              </article>
+            </li>
+            <li class="tour__etapa" data-vista="fundo">
+              <article class="tour__cartao" aria-labelledby="tour-fundo">
+                <img class="tour__img" src="img/tour/fundo.jpg" alt="Ilustração 3D: Fundo do salão" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">05 / 09</p>
+                <h3 id="tour-fundo">Fundo do salão</h3>
+                <p>No fundo, o ripado de madeira tem um neon em forma de batimento cardíaco, e a parede da esquerda traz o símbolo da Rummofit. Pela escada da esquerda se chega ao 1º andar do fundo, e logo depois dela fica o bebedouro.</p>
+                <p class="tour__pendente"><strong>Pendente</strong> Aparelhos deste espaço</p>
+              </article>
+            </li>
+            <li class="tour__etapa" data-vista="cardio">
+              <article class="tour__cartao" aria-labelledby="tour-cardio">
+                <img class="tour__img" src="img/tour/cardio.jpg" alt="Ilustração 3D: 1º andar da frente: cardio" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">06 / 09</p>
+                <h3 id="tour-cardio">1º andar da frente: cardio</h3>
+                <p>A área de cardio fica no 1º andar da frente, por cima da recepção.</p>
+                <p class="tour__pendente"><strong>Pendente</strong> Aparelhos de cardio</p>
+              </article>
+            </li>
+            <li class="tour__etapa" data-vista="alongamento">
+              <article class="tour__cartao" aria-labelledby="tour-alongamento">
+                <img class="tour__img" src="img/tour/alongamento.jpg" alt="Ilustração 3D: 1º andar do fundo: alongamento" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">07 / 09</p>
+                <h3 id="tour-alongamento">1º andar do fundo: alongamento</h3>
+                <p>Espaço para alongamento, com espelho grande na parede.</p>
+              </article>
+            </li>
+            <li class="tour__etapa" data-vista="banheiros">
+              <article class="tour__cartao" aria-labelledby="tour-banheiros">
+                <img class="tour__img" src="img/tour/banheiros.jpg" alt="Ilustração 3D: Banheiros e avaliação física" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">08 / 09</p>
+                <h3 id="tour-banheiros">Banheiros e avaliação física</h3>
+                <p>Os banheiros masculino e feminino ficam no corredor à esquerda, no 1º andar do fundo. Ao lado fica a sala de avaliação física.</p>
+              </article>
+            </li>
+            <li class="tour__etapa" data-vista="geral">
+              <article class="tour__cartao" aria-labelledby="tour-geral">
+                <img class="tour__img" src="img/tour/geral.jpg" alt="Ilustração 3D: A academia inteira" width="1200" height="750" loading="lazy" decoding="async">
+                <p class="tour__num">09 / 09</p>
+                <h3 id="tour-geral">A academia inteira</h3>
+                <p>Agora que você conhece os espaços, venha treinar com a gente.</p>
+                <a href="#aula-experimental" class="botao botao--principal"><i class="ph-bold ph-calendar-check" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-calendar-check"/></svg></i>Agendar aula experimental</a>
+              </article>
+            </li>
+        </ol>
+        <nav class="tour__mapa" aria-label="Espaços do tour">
+          <ol>
+          <li><button type="button"><span class="tour__mapa-num">01</span><span class="tour__mapa-nome">Fachada</span></button></li>
+          <li><button type="button"><span class="tour__mapa-num">02</span><span class="tour__mapa-nome">Entrada</span></button></li>
+          <li><button type="button"><span class="tour__mapa-num">03</span><span class="tour__mapa-nome">Recepção e catraca</span></button></li>
+          <li><button type="button"><span class="tour__mapa-num">04</span><span class="tour__mapa-nome">Salão de treino</span></button></li>
+          <li><button type="button"><span class="tour__mapa-num">05</span><span class="tour__mapa-nome">Fundo do salão</span></button></li>
+          <li><button type="button"><span class="tour__mapa-num">06</span><span class="tour__mapa-nome">1º andar da frente: cardio</span></button></li>
+          <li><button type="button"><span class="tour__mapa-num">07</span><span class="tour__mapa-nome">1º andar do fundo: alongamento</span></button></li>
+          <li><button type="button"><span class="tour__mapa-num">08</span><span class="tour__mapa-nome">Banheiros e avaliação física</span></button></li>
+          <li><button type="button"><span class="tour__mapa-num">09</span><span class="tour__mapa-nome">A academia inteira</span></button></li>
+          </ol>
+        </nav>
       </div>
     </section>
 
@@ -357,5 +468,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
   <script src="js/home.js" defer></script>
+  <script src="js/tour3d.bundle.js" defer></script>
 </body>
 </html>

@@ -56,6 +56,7 @@ Hoje não dá para conhecer a estrutura da Rummofit sem ir até lá, consultar e
 - **Pedido de aula experimental pelo WhatsApp:** o formulário monta a mensagem e abre a conversa com a recepção; nenhum dado é salvo no site.
 - **Guia de estilo** (`styleguide.html`): paleta grafite, amarelo e branco; fontes Clash Display e Satoshi; componentes, ícones, movimento e regras de adaptação para celular.
 - **Logo modernizada e favicon** (`img/logo/`), com versões para fundo claro e escuro. Aguardam aprovação do dono da academia.
+- **Tour 3D** (seção "Tour 3D", logo depois de Estrutura): um modelo low poly da academia montado a partir das fotos, da planta desenhada pelo dono e de vídeos do Instagram. Ao rolar a página, a câmera passa por 9 espaços (fachada, entrada, recepção e catraca, salão, fundo, cardio, alongamento, banheiros e sala de avaliação física, academia inteira), cada um com um cartão de texto. Medidas estimadas; os aparelhos ainda serão colocados.
 - **Movimento** com três níveis (completo, leve e mínimo), que respeitam aparelhos mais simples e a preferência por movimento reduzido. A página funciona sem internet, só sem as bibliotecas.
 
 ## Como abrir
@@ -67,6 +68,8 @@ Não há instalação nem etapa de build: é um site estático em HTML, CSS e Ja
 
 Com internet, a página carrega as fontes (Fontshare) e as bibliotecas de movimento e 3D (jsDelivr). Sem internet, usa as fontes do sistema e as alternativas sem bibliotecas.
 
+O tour 3D vem num arquivo só (`js/tour3d.bundle.js`, com o Three.js dentro) e funciona até abrindo o `index.html` direto do computador, sem internet. Com movimento reduzido ou sem suporte a WebGL, os cartões do tour aparecem em grade com imagens paradas (`img/tour/`).
+
 ## Estrutura
 
 ```
@@ -75,7 +78,10 @@ styleguide.html            Guia de estilo (identidade, componentes, movimento)
 css/estilo.css             Estilos da página
 js/config.js               Dados editáveis: WhatsApp, endereço, horários, planos, fotos, FAQ...
 js/app.js                  Conteúdo, carrosséis, formulário e WhatsApp
-js/home.js                 Níveis de movimento, entradas, título que carrega, 3D
+js/home.js                 Níveis de movimento, entradas, título que carrega, 3D da capa
+js/tour3d.js               Fonte do tour 3D (modelo da academia + câmera guiada pela rolagem)
+js/tour3d.bundle.js        Tour 3D empacotado, é o que a página carrega
+img/tour/                  Imagens paradas de cada parada do tour (modo sem animação)
 img/logo/                  Logo, favicon e ícones de aplicativo
 img/amostras/              Fotos de amostra dos carrosséis (provisórias)
 img/provisorio/            Foto de fundo da capa (provisória)
@@ -86,11 +92,18 @@ modelo_de_styleguide.md               Modelo usado para o guia de estilo
 materiais_da_marca/, referencias/     Materiais da marca e referências visuais
 ```
 
+**Para mudar o tour 3D**, edite `js/tour3d.js` e gere o pacote de novo (é preciso o [esbuild](https://esbuild.github.io/) e o Three.js r187 instalado como `three`):
+
+```
+esbuild js/tour3d.js --bundle --format=iife --minify --loader:.svg=text --outfile=js/tour3d.bundle.js
+```
+
 **Para atualizar o conteúdo**, edite `js/config.js`. Lista vazia ou campo em branco aparece no site como **Pendente**, em vez de texto inventado.
 
 ## Pendências
 
 Dependem da academia:
+- Lista ou fotos dos aparelhos de cada espaço, para colocar no tour 3D.
 - Fotos reais da estrutura, dos equipamentos e da equipe. As imagens atuais da capa e dos carrosséis são **referências provisórias e não são da Rummofit**.
 - Textos institucionais aprovados, dados da equipe, eventos, planos, preços e promoções.
 - Respostas das perguntas frequentes.
@@ -100,7 +113,7 @@ Dependem da academia:
 Decisões em aberto (detalhes em [`projeto.md`](projeto.md#decisões-em-aberto)):
 - Se o pagamento online e o agendamento automático entram no MVP.
 - Qual sistema de gestão e qual CRM serão usados.
-- Formato final da experiência 3D.
+- Aparelhos de cada espaço no tour 3D.
 - Fase e base técnica do sistema de contas.
 - Prazo, orçamento, hospedagem e domínio (não informados).
 
