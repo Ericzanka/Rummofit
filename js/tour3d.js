@@ -266,7 +266,7 @@ revestir(pEsq, Z1 - ZTij, HT, XE, HT / 2, (Z1 + ZTij) / 2, rE, new THREE.MeshSta
 const tRipF = texRipado.clone(); tRipF.repeat.set(1, 3); tRipF.needsUpdate = true;
 revestir(pFundo, L, H1, 0, H1 / 2, ZF, 0, new THREE.MeshStandardMaterial({ map: tRipF, roughness: 0.6 }));
 const matNeonBat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.0, 0.9, 0.5).multiplyScalar(3.2) });
-const batimento = [[-3.9, 0], [-1.3, 0], [-1.05, 0.2], [-0.85, 0], [-0.55, 0], [-0.32, 0.9], [-0.06, -0.6], [0.14, 0], [0.55, 0], [0.85, 0.24], [1.15, 0], [3.9, 0]];
+const batimento = [[-3.9, 0], [-0.55, 0], [-0.32, 0.9], [-0.06, -0.6], [0.14, 0], [3.9, 0]];
 for (let i = 0; i < batimento.length - 1; i++) {
   const [xa, ya] = batimento[i], [xb, yb] = batimento[i + 1], comp = Math.hypot(xb - xa, yb - ya);
   const seg = new THREE.Mesh(new THREE.BoxGeometry(comp + 0.035, 0.035, 0.03), matNeonBat);

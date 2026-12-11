@@ -54,6 +54,11 @@ Hoje não dá para conhecer a estrutura da Rummofit sem ir até lá, consultar e
 
 - **Página inicial** (`index.html`) com os seis capítulos da página: Início, Estrutura, Treinos (modalidades, equipe e eventos), Planos, Aula experimental e Local (horários, endereço e perguntas frequentes).
 - **Pedido de aula experimental pelo WhatsApp:** o formulário monta a mensagem e abre a conversa com a recepção; nenhum dado é salvo no site.
+- **Privacidade, termos e cookies** (`privacidade.html`, `termos.html`, `cookies.html`): LGPD, direito de arrependimento de 7 dias (art. 49 do CDC), cancelamento e como pedir reembolso. São rascunhos para revisão da academia e de um advogado.
+- **Aviso de cookies:** ao abrir, só o essencial funciona. O mapa do Google só carrega com permissão. Os botões Recusar, Aceitar e Configurar têm o mesmo destaque, e a escolha pode ser mudada pelo rodapé ("Preferências de cookies").
+- **Planos** com valor no Pix e no cartão separados, valor da renovação e fidelidade. Botões visíveis para **cancelar o plano** e **pedir reembolso**, que abrem o WhatsApp com o pedido escrito.
+- **Formulário** com caixa de consentimento obrigatória. Pede só o que a recepção usa: nome, se já treina e o melhor período.
+- **Rodapé** com razão social, CNPJ, endereço, contatos e links para os documentos.
 - **Guia de estilo** (`styleguide.html`): paleta grafite, amarelo e branco; fontes Clash Display e Satoshi; componentes, ícones, movimento e regras de adaptação para celular.
 - **Logo modernizada e favicon** (`img/logo/`), com versões para fundo claro e escuro. Aguardam aprovação do dono da academia.
 - **Tour 3D** (seção "Tour 3D", logo depois de Estrutura): um modelo low poly da academia montado a partir das fotos, da planta desenhada pelo dono e de vídeos do Instagram. Ao rolar a página, a câmera passa por 9 espaços (fachada, entrada, recepção e catraca, salão, fundo, cardio, alongamento, banheiros e sala de avaliação física, academia inteira), cada um com um cartão de texto. Medidas estimadas; os aparelhos ainda serão colocados.
@@ -78,6 +83,11 @@ styleguide.html            Guia de estilo (identidade, componentes, movimento)
 css/estilo.css             Estilos da página
 js/config.js               Dados editáveis: WhatsApp, endereço, horários, planos, fotos, FAQ...
 js/app.js                  Conteúdo, carrosséis, formulário e WhatsApp
+js/consentimento.js        Aviso e preferências de cookies (todas as páginas)
+js/legal.js                Dados da empresa no rodapé e nas páginas legais, botões de cancelar e reembolso
+privacidade.html           Política de privacidade
+termos.html                Termos de uso (preços, renovação, cancelamento, arrependimento, reembolso)
+cookies.html               Política de cookies
 js/home.js                 Níveis de movimento, entradas, título que carrega, 3D da capa
 js/tour3d.js               Fonte do tour 3D (modelo da academia + câmera guiada pela rolagem)
 js/tour3d.bundle.js        Tour 3D empacotado, é o que a página carrega
@@ -107,6 +117,10 @@ Dependem da academia:
 - Fotos reais da estrutura, dos equipamentos e da equipe. As imagens atuais da capa e dos carrosséis são **referências provisórias e não são da Rummofit**.
 - Textos institucionais aprovados, dados da equipe, eventos, planos, preços e promoções.
 - Respostas das perguntas frequentes.
+- Razão social, CNPJ, e-mail e responsável pelos dados pessoais (`empresa` em `js/config.js`).
+- Regras de renovação, cancelamento (aviso prévio, fidelidade, multa) e prazos de reembolso (`regras` em `js/config.js`).
+- Valores no Pix, no cartão e de renovação de cada plano.
+- Revisão jurídica das páginas de privacidade, termos e cookies, e a data da revisão (`politicasAtualizadasEm`).
 - Logotipo em alta resolução ou em vetor, para conferir a versão modernizada.
 - Códigos oficiais das cores e manual de marca, se houver.
 

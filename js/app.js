@@ -61,13 +61,24 @@
       "<h3>" + esc(p.nome) + '</h3><p class="cartao__meta">' + esc(p.funcao) + "</p><p>" + esc(p.qualificacoes) + "</p></article>";
   }, "Nomes, funções e qualificações dos professores e da equipe, aguardando envio pela academia.");
 
+  /* Planos: valor no Pix e no cartão separados, e o valor da renovação sempre à vista */
+  function valorPlano(v, oque) {
+    return vazio(v) ? '<span class="texto-pendente">Pendente: ' + oque + "</span>" : esc(v);
+  }
   renderLista("lista-planos", dados.planos, function (p) {
-    return '<article class="cartao' + (p.destaque ? " cartao--destaque" : "") + '"><h3>' + esc(p.nome) + "</h3>" +
-      '<p class="plano__preco">' + esc(p.preco) + " <small>" + esc(p.periodo || "") + "</small></p>" +
-      "<p>" + esc(p.descricao) + "</p>" +
+    var periodo = p.periodo ? " <small>" + esc(p.periodo) + "</small>" : "";
+    return '<article class="cartao plano' + (p.destaque ? " cartao--destaque" : "") + '"><h3>' + esc(p.nome) + "</h3>" +
+      '<dl class="plano__valores">' +
+        '<div class="plano__valor"><dt>No Pix</dt><dd class="plano__preco">' + valorPlano(p.precoPix, "valor no Pix") + (vazio(p.precoPix) ? "" : periodo) + "</dd></div>" +
+        '<div class="plano__valor"><dt>No cartão' + (p.parcelas ? " <small>" + esc(p.parcelas) + "</small>" : "") + '</dt><dd class="plano__preco plano__preco--cartao">' + valorPlano(p.precoCartao, "valor no cartão") + (vazio(p.precoCartao) ? "" : periodo) + "</dd></div>" +
+        '<div class="plano__linha"><dt>Renovação</dt><dd>' + valorPlano(p.renovacao, "valor da renovação") + "</dd></div>" +
+        '<div class="plano__linha"><dt>Fidelidade</dt><dd>' + valorPlano(p.fidelidade, "informar se tem fidelidade") + "</dd></div>" +
+      "</dl>" +
+      (p.descricao ? "<p>" + esc(p.descricao) + "</p>" : "") +
       '<button type="button" class="botao botao--principal botao--largo" data-whatsapp="' +
-      esc("Olá! Tenho interesse no plano " + p.nome + " da Rummofit.") + '">Quero este plano' + icone("bold", "arrow-right", "seta") + "</button></article>";
-  }, "Tabela atualizada de planos e mensalidades, aguardando envio pela academia.");
+      esc("Olá! Tenho interesse no plano " + p.nome + " da Rummofit.") + '">Quero este plano' + icone("bold", "arrow-right", "seta") + "</button>" +
+      '<a class="plano__cancelar" href="#cancelamento">Como cancelar e pedir reembolso</a></article>';
+  }, "Tabela de planos aguardando envio pela academia. Cada plano vai mostrar o valor no Pix, o valor no cartão (com as parcelas), o valor da renovação e se tem fidelidade.");
 
   if (vazio(dados.promocoes)) {
     document.getElementById("bloco-promocoes").hidden = true; // sem promoções informadas: a seção não aparece
@@ -98,7 +109,6 @@
   } else {
     infoEndereco.innerHTML = "<p>" + esc(dados.endereco) + "</p>" +
       (dados.mapaUrl ? '<a class="botao botao--secundario" href="' + esc(dados.mapaUrl) + '" target="_blank" rel="noopener">Abrir no mapa' + icone("bold", "arrow-up-right") + "</a>" : "");
-    document.getElementById("rodape-endereco").textContent = dados.endereco;
   }
 
   /* Mapa da localização */
@@ -106,7 +116,19 @@
   if (moldura) {
     var mapaEnd = document.getElementById("mapa-endereco");
     if (mapaEnd) mapaEnd.textContent = vazio(dados.endereco) ? "Pendente: endereço da academia." : dados.endereco;
-    if (dados.mapaIncorporado && navigator.onLine !== false) {   // sem internet fica o aviso e os botões
+    /* O mapa do Google pode gravar cookies do Google: só carrega com permissão (js/consentimento.js) */
+    var consent = window.RummofitConsentimento;
+    var avisoMapa = document.getElementById("mapa-aviso");
+    var botaoMapa = document.getElementById("mapa-permitir");
+    function mostrarMapa(permitido) {
+      var atual = moldura.querySelector("iframe");
+      if (!permitido) { if (atual) atual.remove(); avisoMapa.hidden = false; return; }
+      if (atual || !dados.mapaIncorporado) return;
+      if (navigator.onLine === false) {   // sem internet fica o aviso e os botões
+        document.getElementById("mapa-aviso-texto").textContent = "Mapa indisponível sem internet. Use o botão abaixo para abrir no Google Maps.";
+        botaoMapa.hidden = true;
+        return;
+      }
       var quadro = document.createElement("iframe");
       quadro.src = dados.mapaIncorporado;
       quadro.title = "Mapa com a localização da Rummofit" + (vazio(dados.endereco) ? "" : ": " + dados.endereco);
@@ -114,6 +136,13 @@
       quadro.referrerPolicy = "no-referrer-when-downgrade";
       quadro.setAttribute("allowfullscreen", "");
       moldura.appendChild(quadro);
+      avisoMapa.hidden = true;
+    }
+    if (!dados.mapaIncorporado) botaoMapa.hidden = true;
+    mostrarMapa(consent ? consent.obter().terceiros : false);
+    if (consent) {
+      consent.aoMudar(function (e) { mostrarMapa(e.terceiros); });
+      botaoMapa.addEventListener("click", function () { consent.definir({ terceiros: true }); });
     }
     var mapaAcoes = document.getElementById("mapa-acoes");
     if (mapaAcoes) {
@@ -122,7 +151,20 @@
         (dados.mapaUrl ? '<a class="botao botao--secundario" href="' + esc(dados.mapaUrl) + '" target="_blank" rel="noopener">Abrir no Google Maps' + icone("bold", "arrow-up-right") + "</a>" : "");
     }
   }
-  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  /* Perguntas frequentes: a resposta pode ser texto ou uma lista de blocos (ver js/config.js) */
+  var botoesFaq = {
+    cancelar: '<a class="botao botao--secundario botao--pequeno" href="termos.html#cancelamento" data-pedido="cancelar">' + icone("bold", "x") + "Cancelar meu plano</a>",
+    reembolso: '<a class="botao botao--secundario botao--pequeno" href="termos.html#reembolso" data-pedido="reembolso">Pedir reembolso' + icone("bold", "arrow-right", "seta") + "</a>"
+  };
+  function blocoFaq(b) {
+    if (typeof b === "string") return "<p>" + esc(b) + "</p>";
+    if (b.lista) return '<ol class="faq__passos">' + b.lista.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ol>";
+    if (b.regra) return '<p data-regra="' + esc(b.regra) + '"></p>';   // preenchido por js/legal.js
+    if (b.botoes) return '<p class="faq__acoes">' + b.botoes.map(function (k) { return botoesFaq[k] || ""; }).join("") + "</p>";
+    if (b.link) return '<p><a href="' + esc(b.link) + '">' + esc(b.texto || b.link) + "</a></p>";
+    return "";
+  }
 
   /* Perguntas frequentes */
   var listaFaq = document.getElementById("lista-faq");
@@ -136,6 +178,8 @@
       } else if (item.usar === "endereco" && !vazio(dados.endereco)) {
         corpo = "<p>" + esc(dados.endereco) + "</p>" +
           (dados.mapaUrl ? '<p><a href="' + esc(dados.mapaUrl) + '" target="_blank" rel="noopener">Ver no mapa</a></p>' : "");
+      } else if (Array.isArray(item.resposta) && item.resposta.length) {
+        corpo = item.resposta.map(blocoFaq).join("");
       } else if (!vazio(item.resposta)) {
         corpo = "<p>" + esc(item.resposta) + "</p>";
       } else {
@@ -467,6 +511,10 @@
     if (el) el.textContent = msg || "";
   }
 
+  form.aceite.addEventListener("change", function () {
+    if (form.aceite.checked) { erro("aceite"); form.aceite.removeAttribute("aria-invalid"); }
+  });
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var nome = form.nome.value.trim();
@@ -478,9 +526,11 @@
     if (!nome) { erro("nome", "Informe seu nome."); form.nome.setAttribute("aria-invalid", "true"); ok = false; }
     else { erro("nome"); form.nome.removeAttribute("aria-invalid"); }
     if (!exp) { erro("experiencia", "Escolha uma opção."); ok = false; } else { erro("experiencia"); }
+    if (!form.aceite.checked) { erro("aceite", "Para enviar, marque que leu a Política de privacidade e autoriza o uso dos dados."); form.aceite.setAttribute("aria-invalid", "true"); ok = false; }
+    else { erro("aceite"); form.aceite.removeAttribute("aria-invalid"); }
 
     if (!ok) {
-      (form.querySelector('[aria-invalid="true"]') || form.querySelector('input[name="experiencia"]')).focus();
+      (form.querySelector('#nome[aria-invalid="true"]') || (!exp && form.querySelector('input[name="experiencia"]')) || form.aceite).focus();
       return;
     }
 

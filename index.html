@@ -331,6 +331,19 @@
           <div class="grade grade--descanso" id="lista-promocoes"></div>
         </div>
 
+        <div class="cancelamento" id="cancelamento">
+          <div class="cancelamento__texto">
+            <h3 class="titulo-bloco">Cancelamento e reembolso</h3>
+            <p>Você pode cancelar quando quiser, pelo WhatsApp ou na recepção. Contratou pelo site, WhatsApp ou telefone? Tem <strong>7 dias para desistir</strong> com devolução de tudo o que pagou (art. 49 do Código de Defesa do Consumidor).</p>
+            <p class="cancelamento__regra" data-regra="cancelamento"></p>
+            <p class="cancelamento__links"><a href="termos.html#arrependimento">Direito de arrependimento</a><a href="termos.html#reembolso">Como funciona o reembolso</a><a href="#perguntas">Perguntas frequentes</a></p>
+          </div>
+          <div class="cancelamento__acoes">
+            <a class="botao botao--escuro" href="termos.html#cancelamento" data-pedido="cancelar"><i class="ph-bold ph-x" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-x"/></svg></i>Cancelar meu plano</a>
+            <a class="botao botao--secundario" href="termos.html#reembolso" data-pedido="reembolso">Pedir reembolso<i class="ph-bold ph-arrow-right seta" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-arrow-right"/></svg></i></a>
+          </div>
+        </div>
+
         <div class="ajuda">
           <p>Dúvidas sobre planos, plano personalizado ou corporativo? A recepção atende pelo WhatsApp.</p>
           <button type="button" class="botao botao--whatsapp" data-whatsapp="Olá! Gostaria de tirar dúvidas sobre os planos da Rummofit."><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i>Falar sobre planos no WhatsApp</button>
@@ -380,12 +393,22 @@
 
           <div class="campo">
             <label for="obs">Algo que a equipe deva saber? <span class="opcional">(opcional)</span></label>
-            <textarea id="obs" name="obs" rows="3" maxlength="400"></textarea>
+            <textarea id="obs" name="obs" rows="3" maxlength="400" aria-describedby="obs-dica"></textarea>
+            <p class="campo__dica" id="obs-dica">Ex.: horário exato que prefere. Não precisa contar detalhes de saúde aqui: a equipe conversa sobre isso pessoalmente.</p>
           </div>
 
           <p class="formulario__privacidade">
-            Usamos estes dados só para montar a sua mensagem de agendamento. Nada é salvo neste site: o pedido vai direto para o WhatsApp da recepção, e é você quem envia.
+            Pedimos só o que a recepção usa para marcar a aula: seu nome, se já treina e o melhor período. Nada é salvo neste site: o pedido vai direto para o WhatsApp da recepção, e é você quem envia.
           </p>
+
+          <div class="campo campo--aceite">
+            <label class="aceite" for="aceite">
+              <input type="checkbox" id="aceite" name="aceite" required aria-describedby="erro-aceite">
+              <span class="aceite__marca" aria-hidden="true"><i class="ph-bold ph-check"><svg focusable="false"><use href="#ph-bold-check"/></svg></i></span>
+              <span class="aceite__texto">Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de privacidade</a> e autorizo o uso destes dados para agendar minha aula pelo WhatsApp. <span aria-hidden="true">*</span></span>
+            </label>
+            <p class="campo__erro" id="erro-aceite" aria-live="polite"></p>
+          </div>
 
           <button type="submit" class="botao botao--principal botao--largo"><i class="ph-fill ph-whatsapp-logo" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-whatsapp-logo"/></svg></i>Enviar pedido pelo WhatsApp<i class="ph-bold ph-arrow-right seta" aria-hidden="true"><svg focusable="false"><use href="#ph-bold-arrow-right"/></svg></i></button>
 
@@ -421,7 +444,10 @@
           <!-- Localização: mapa do Google com o endereço de js/config.js -->
           <div class="mapa entra" id="localizacao">
             <div class="mapa__moldura" id="mapa-moldura">
-              <p class="mapa__aviso">Mapa indisponível sem internet. Use o botão abaixo para abrir no Google Maps.</p>
+              <div class="mapa__aviso" id="mapa-aviso">
+                <p id="mapa-aviso-texto">O mapa é do Google e pode gravar cookies do Google. Ele só aparece se você permitir.</p>
+                <button type="button" class="botao botao--secundario botao--pequeno" id="mapa-permitir">Mostrar o mapa do Google</button>
+              </div>
             </div>
             <div class="mapa__rodape">
               <p class="icone-texto mapa__endereco"><i class="ph-fill ph-map-pin" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-map-pin"/></svg></i><span id="mapa-endereco"></span></p>
@@ -445,11 +471,51 @@
     </section>
   </main>
 
+  <!-- Rodapé: dados da empresa vêm de js/config.js (empresa, endereco, whatsapp); vazio aparece como "Pendente" -->
   <footer class="rodape">
-    <div class="container rodape__inner">
-      <p class="marca marca--rodape"><img class="marca__logo marca__logo--rodape" src="img/logo/logo-site.svg" alt="Rummofit" width="211" height="32"></p>
-      <p class="icone-texto"><i class="ph-fill ph-map-pin" aria-hidden="true"><svg focusable="false"><use href="#ph-fill-map-pin"/></svg></i><span id="rodape-endereco"></span></p>
-      <p class="rodape__pequeno">© <span id="ano"></span> Rummofit</p>
+    <div class="container rodape__grade">
+      <div class="rodape__marca">
+        <a href="index.html#inicio" class="rodape__logo"><img src="img/logo/logo-site.svg" alt="Rummofit, ir para o início" width="211" height="32"></a>
+        <p>Direction in Health</p>
+      </div>
+      <div class="rodape__coluna">
+        <h2 class="rodape__titulo">Empresa</h2>
+        <dl class="rodape__dados">
+          <div><dt>Razão social</dt><dd data-dado="empresa.razaoSocial" data-pendente="razão social"></dd></div>
+          <div><dt>CNPJ</dt><dd data-dado="empresa.cnpj" data-pendente="CNPJ"></dd></div>
+          <div><dt>Endereço</dt><dd data-dado="endereco" data-pendente="endereço"></dd></div>
+        </dl>
+      </div>
+      <div class="rodape__coluna">
+        <h2 class="rodape__titulo">Contato</h2>
+        <dl class="rodape__dados">
+          <div><dt>WhatsApp da recepção</dt><dd data-dado="whatsapp" data-tipo="whatsapp" data-pendente="WhatsApp"></dd></div>
+          <div><dt>E-mail</dt><dd data-dado="empresa.email" data-tipo="email" data-pendente="e-mail"></dd></div>
+          <div><dt>Dados pessoais (LGPD)</dt><dd data-dado="empresa.encarregadoDados" data-pendente="responsável pelos dados pessoais"></dd></div>
+        </dl>
+      </div>
+      <div class="rodape__coluna">
+        <h2 class="rodape__titulo">Seus direitos</h2>
+        <ul class="rodape__links">
+          <li><a href="index.html#perguntas">Perguntas frequentes</a></li>
+          <li><a href="termos.html#cancelamento">Cancelamento</a></li>
+          <li><a href="termos.html#arrependimento">Arrependimento em 7 dias</a></li>
+          <li><a href="termos.html#reembolso">Como pedir reembolso</a></li>
+        </ul>
+      </div>
+      <div class="rodape__coluna">
+        <h2 class="rodape__titulo">Documentos</h2>
+        <ul class="rodape__links">
+          <li><a href="privacidade.html">Política de privacidade</a></li>
+          <li><a href="termos.html">Termos de uso</a></li>
+          <li><a href="cookies.html">Política de cookies</a></li>
+          <li><button type="button" class="rodape__botao-link" data-preferencias-cookies>Preferências de cookies</button></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container rodape__base">
+      <p>© <span id="ano"></span> Rummofit. Todos os direitos reservados.</p>
+      <p>Vicência - PE</p>
     </div>
   </footer>
 
@@ -462,7 +528,9 @@
   <div class="aviso-flutuante" id="aviso-flutuante" role="status" aria-live="polite" hidden></div>
 
   <script src="js/config.js"></script>
+  <script src="js/consentimento.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/legal.js"></script>
   <!-- Página inicial: bibliotecas de movimento e 3D (versões fixas). Se não carregarem, a página usa as alternativas. -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js" defer></script>

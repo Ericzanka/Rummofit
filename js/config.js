@@ -28,15 +28,73 @@ window.RUMMOFIT = {
     { dias: "Domingo", horario: "Fechado" }
   ],
 
+  // Dados da empresa (rodapé e páginas legais). Vazio ("") = aparece "Pendente".
+  empresa: {
+    razaoSocial: "",          // nome jurídico que está no CNPJ
+    cnpj: "",                 // Ex.: "00.000.000/0001-00"
+    email: "",                // e-mail de contato e para pedidos sobre dados pessoais
+    encarregadoDados: ""      // pessoa responsável pelos dados pessoais (LGPD). Ex.: "Fulano de Tal"
+  },
+
+  // Data da última revisão das páginas de privacidade, termos e cookies. Ex.: "11/12/2026"
+  politicasAtualizadasEm: "",
+
+  // Regras que só a academia pode definir. Vazio = aparece "Pendente" no site.
+  regras: {
+    renovacao: "",            // Ex.: "O plano renova sozinho no fim do período pelo valor de renovação, salvo cancelamento."
+    cancelamento: "",         // Ex.: "Peça com X dias de antecedência. Plano com fidelidade: multa de X%."
+    prazoReembolso: "",       // Ex.: "Pix devolvido em até X dias úteis; no cartão, a academia pede o estorno no mesmo dia."
+    reembolsoForaDoPrazo: "", // regra para quem contratou na recepção ou passou dos 7 dias
+    guardaDados: ""           // por quanto tempo a recepção guarda as conversas de agendamento. Ex.: "até 6 meses"
+  },
+
   // Perguntas frequentes. Deixe "resposta" vazia ("") para mostrar "Resposta pendente".
   // usar: "horarios" ou "endereco" monta a resposta a partir dos dados acima.
+  // "resposta" também aceita uma lista de blocos: texto, { lista: [...] }, { regra: "cancelamento" }
+  // (mostra o texto de "regras" ou "Pendente"), { botoes: ["cancelar", "reembolso"] } e { link: "termos.html#…", texto: "…" }.
   faq: [
     { pergunta: "Como faço para me matricular e o que preciso levar?", resposta: "" },
     { pergunta: "Há professores disponíveis na sala de musculação para ajudar?", resposta: "" },
-    { pergunta: "Preciso fazer avaliação física antes de começar?", resposta: "" }
+    { pergunta: "Preciso fazer avaliação física antes de começar?", resposta: "" },
+    { pergunta: "Quais as formas de pagamento? Pix e cartão custam o mesmo?", resposta: [
+      "A tabela de planos mostra o valor no Pix e o valor no cartão separados, além do valor da renovação. Você sabe quanto vai pagar antes de contratar.",
+      { link: "#planos", texto: "Ver a tabela de planos" }
+    ] },
+    { pergunta: "O plano renova sozinho? Quanto custa a renovação?", resposta: [
+      "O valor de renovação aparece em cada plano, junto do preço da primeira contratação.",
+      { regra: "renovacao" }
+    ] },
+    { pergunta: "Como cancelo meu plano?", resposta: [
+      "Você pode pedir o cancelamento a qualquer momento pelo WhatsApp da recepção ou pessoalmente. O botão abaixo já abre a conversa com o pedido escrito.",
+      { regra: "cancelamento" },
+      { botoes: ["cancelar"] }
+    ] },
+    { pergunta: "O que é o direito de arrependimento de 7 dias?", resposta: [
+      "É um direito do Código de Defesa do Consumidor (art. 49). Se você contratou fora da academia, pelo site, WhatsApp, telefone ou redes sociais, pode desistir em até 7 dias corridos, contados da contratação ou do início do serviço.",
+      "Não precisa explicar o motivo. Tudo o que você pagou é devolvido, inclusive taxas como a de matrícula.",
+      "Se a contratação foi feita na recepção, a lei não garante esse prazo automaticamente. Nesse caso valem as regras de cancelamento do plano.",
+      { link: "termos.html#arrependimento", texto: "Ler a regra completa nos Termos de uso" }
+    ] },
+    { pergunta: "Tenho direito a reembolso?", resposta: [
+      "Sim, nos 7 dias do direito de arrependimento, se a contratação foi feita fora da academia: a devolução é integral e imediata. No Pix, o valor volta por Pix. No cartão, a academia pede o estorno à operadora do cartão; o prazo para aparecer na fatura depende da operadora.",
+      "Fora desses casos, vale a regra da academia:",
+      { regra: "reembolsoForaDoPrazo" }
+    ] },
+    { pergunta: "Como peço o reembolso?", resposta: [
+      { lista: [
+        "Toque em \"Pedir reembolso\" abaixo. Abre o WhatsApp da recepção com a mensagem pronta.",
+        "Informe seu nome completo, o plano, a data em que contratou e se pagou no Pix ou no cartão.",
+        "A recepção confirma que recebeu o pedido pelo próprio WhatsApp.",
+        "No Pix, o valor volta para a conta que pagou. No cartão, a academia pede o estorno à operadora."
+      ] },
+      { regra: "prazoReembolso" },
+      { botoes: ["reembolso"] }
+    ] }
   ],
 
-  // Ex.: [{ nome: "Mensal", preco: "R$ 00,00", periodo: "/mês", descricao: "…", destaque: false }]
+  // Planos. Mostre sempre o valor no Pix, no cartão e o da renovação.
+  // Ex.: [{ nome: "Mensal", periodo: "/mês", precoPix: "R$ 00,00", precoCartao: "R$ 00,00", parcelas: "em até 1x",
+  //         renovacao: "R$ 00,00/mês", fidelidade: "Sem fidelidade", descricao: "…", destaque: false }]
   planos: [],
 
   // Promoções vigentes. Ex.: [{ titulo: "…", descricao: "…", validade: "até 31/12" }]
